@@ -4,18 +4,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
+  /* Base (neutral) — light. See spec §2 Color System. */
+  --background: #fafafa;
   --foreground: #171717;
+  --text-muted: #737373;
+  --border: #e5e5e5;
+  --surface: #ffffff;
+
+  /* Organizational accents — used ONLY on associated cards/badges. Brand
+     colors are the same in both themes; they don't flip with the theme. */
+  --accent-infojr: #22c55e;
+  --accent-semcomp: #8b5cf6;
+  --accent-default: #3b82f6;
+  --accent-liao: linear-gradient(
+    135deg,
+    #22c55e,
+    #eab308,
+    #f97316,
+    #ef4444,
+    #ec4899,
+    #8b5cf6,
+    #3b82f6
+  );
 }
 
 .dark {
+  /* Base (neutral) — dark. */
   --background: #0a0a0a;
-  --foreground: #ededed;
+  --foreground: #e5e5e5;
+  --text-muted: #a3a3a3;
+  --border: #262626;
+  --surface: #141414;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted: var(--text-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -24,6 +51,15 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Carousel: hide scrollbar while keeping scroll (spec §3.4). */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* --- MDX prose extras ------------------------------------------------------ */
