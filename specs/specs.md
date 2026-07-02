@@ -12,13 +12,43 @@ Built with Next.js (App Router). Static-first, minimal dependencies, fast.
 
 ## 2. Design Principles
 
-- **Content over decoration**: no animations, no gradients, no particle backgrounds.
-  Text-driven layout. The writing is the product.
+- **Content over decoration**: text-driven layout. The writing is the product.
+  No particle backgrounds, no animated blobs. Color is used with intention,
+  not as filler.
 - **One-column main content with persistent sidebar**: sidebar handles navigation,
   main area holds everything else. Mobile: sidebar collapses into top nav or hamburger.
 - **Dark/light mode**: respects system preference, toggleable. No third option.
-- **Typography-first**: good font pairing, proper line-height, readable measure (~65ch).
-  No walls of text, no icon grids.
+- **Typography-first**: Inter (matching LIAO/BaIA identity). Proper line-height,
+  readable measure (~65ch). No walls of text, no icon grids.
+
+### Color System
+
+The site palette is neutral by default. Organizational colors appear only as
+accent details (card borders, badges, dots, hover states) tied to their
+respective entries. This keeps the site cohesive while honoring each identity.
+
+```
+Base (neutral):
+  --bg:              #0a0a0a (dark) / #fafafa (light)
+  --text:            #e5e5e5 (dark) / #171717 (light)
+  --text-muted:      #a3a3a3 (dark) / #737373 (light)
+  --border:          #262626 (dark) / #e5e5e5 (light)
+  --surface:         #141414 (dark) / #ffffff (light)
+
+Organizational accents (used ONLY on associated cards/badges):
+  --accent-infojr:   #22c55e    (green — InfoJr brand)
+  --accent-semcomp:  #8b5cf6    (purple — SEMCOMP brand)
+  --accent-liao:     gradient   (rainbow — LIAO lion logo)
+                     linear-gradient(135deg, #22c55e, #eab308, #f97316, #ef4444, #ec4899, #8b5cf6, #3b82f6)
+  --accent-default:  #3b82f6    (blue — fallback for entries without org color)
+
+Usage rules:
+  - Card left-border (3px) or top-border in the org's accent color
+  - Badge/tag background at 10% opacity of the accent color
+  - Hover state: border brightens slightly
+  - LIAO cards get the gradient as border (via border-image or pseudo-element)
+  - Never use accent colors for body text, backgrounds, or large surfaces
+```
 
 ---
 
@@ -42,13 +72,20 @@ Built with Next.js (App Router). Static-first, minimal dependencies, fast.
 #### Section 2: Experience
 - Timeline layout (vertical), most recent first.
 - Each entry: role title, company/org, date range, 2-3 bullet highlights (not full CV).
+- Visual treatment per entry:
+  - Left accent border (3px) in the org's color (see Color System)
+  - Default state: background at 3-5% opacity of the accent color (subtle tint)
+  - Hover state: background rises to 8-10% opacity, border brightens slightly
+  - Transition: ~200ms ease for smooth feel
+  - LIAO entries: gradient tint via the rainbow at very low opacity
+  - This creates a "glow" effect tied to each org without overwhelming the text
 - Entries:
-  - Escavador — Search team (when applicable)
-  - Avantsoft — Full Stack Intern
-  - GRUPRO — Algorithm Instructor
-  - LIAO — Founding Member | Data Science Coordinator (first AI & Optimization league at UFBA)
-  - Tomorrow/IC UFBA — Backend Developer & Instructor
-  - InfoJr — Trainee → Project Manager (collapsed, expandable)
+  - Escavador — Search team (--accent-default blue) (when applicable)
+  - Avantsoft — Full Stack Intern (--accent-default blue)
+  - GRUPRO — Algorithm Instructor (--accent-default blue)
+  - LIAO — Founding Member | Data Science Coordinator (--accent-liao gradient border)
+  - Tomorrow/IC UFBA — Backend Developer & Instructor (--accent-default blue)
+  - InfoJr — Trainee → Project Manager (--accent-infojr green, collapsed, expandable)
 
 #### Section 3: Stack
 - NOT an icon grid. A short table or grouped list organized by domain:
@@ -59,36 +96,42 @@ Built with Next.js (App Router). Static-first, minimal dependencies, fast.
 - Each group is one line. No logos. Clean.
 
 #### Section 4: Community
-- Grid of cards (2-3 columns desktop, 1 mobile), each with:
-  - A photo (you competing, teaching, at the event)
-  - Event/activity name
+- **Layout: horizontal carousel** (CSS scroll-snap, no JS library needed).
+- Full-width section that breaks out of the main content column.
+- Implementation:
+  - `overflow-x: auto` with `scroll-snap-type: x mandatory`
+  - Each card: `scroll-snap-align: start`, fixed width (~320px desktop, ~280px mobile)
+  - No auto-play. User scrolls/swipes manually.
+  - Dot indicators below showing current position
+  - On desktop: left/right arrow buttons on hover (subtle, at card edges)
+  - On mobile: native swipe, no buttons needed
+  - Hide scrollbar (`scrollbar-width: none`)
+- Each card has:
+  - Photo (fills top 60% of card, object-fit: cover, rounded top corners)
+  - Overlay gradient at bottom of photo for text readability
+  - Event/activity name (bold, over gradient or below photo)
   - One line of context
-  - Date
+  - Date (muted)
+  - Org accent color as bottom border (3px)
+  - Highlight cards (LugoBots): subtle trophy icon or "🏆 2nd Place" badge
 - Entries:
-  - **LugoBots — 2nd Place, National Championship** — photo from the competition.
-    This is a highlight card: bot soccer programming competition between 7
-    universities. Designing algorithms and AI strategies to control bots.
-    Deserves visual emphasis (slightly larger card or a trophy/medal badge).
-  - **Hackathon+ TJBA — Tribunal de Justiça da Bahia (Oct 2025)** — photo from
-    the event. 3-day innovation marathon building tech solutions for the judiciary
-    (precedent analysis, jurisprudence search). Connects to IR/search narrative.
-  - SEMCOMP (InfoJr) — photo from the event
-  - BAIA (LIAO) — photo from the event
-  - GRUPRO — photo teaching algorithms
-  - Any future talks, workshops, or meetups
-- This section is visual-first: photos are the main element, text is secondary.
-  It breaks the text-heavy flow of the page and shows you're active in the
-  community, not just behind a screen.
-- Data lives in `lib/constants.ts` alongside experiences:
+  - **LugoBots — 2nd Place, National Championship** (--accent-infojr green, highlight badge)
+  - **Hackathon+ TJBA — Tribunal de Justiça da Bahia** (--accent-default blue)
+  - **SEMCOMP** (--accent-semcomp purple)
+  - **BaIA** (--accent-liao gradient)
+  - **GRUPRO — Teaching** (--accent-default blue)
+  - Future events added as new cards
 
 ```typescript
 type CommunityEntry = {
   title: string;
-  context: string;       // "2nd place — National bot soccer championship"
+  context: string;
   date: string;
-  image: string;         // path to /public/images/community/
-  link?: string;         // optional: event page, post, etc.
-  highlight?: boolean;   // true for achievements like LugoBots
+  image: string;          // path to /public/images/community/
+  link?: string;
+  accentColor?: string;
+  isGradient?: boolean;
+  badge?: string;         // e.g. "🏆 2nd Place" for LugoBots
 };
 ```
 
@@ -155,7 +198,7 @@ published: true
 | Syntax highlight | rehype-pretty-code          | Good theme support, performant               |
 | Dark mode      | next-themes                   | System preference + toggle, minimal setup    |
 | Deployment     | Vercel                        | Zero-config for Next.js, free tier is enough |
-| Font           | Inter or Geist (variable)     | Clean, readable, modern                      |
+| Font           | Inter (variable)              | Clean, readable, matches LIAO/BaIA identity  |
 | Icons          | lucide-react                  | Lightweight, consistent                      |
 
 ### Not using
@@ -180,7 +223,8 @@ published: true
 ├── components/
 │   ├── sidebar.tsx             # Persistent sidebar/nav
 │   ├── theme-toggle.tsx        # Dark/light switch
-│   ├── experience-timeline.tsx # Timeline component
+│   ├── experience-timeline.tsx # Vertical timeline component
+│   ├── community-carousel.tsx  # Horizontal scroll carousel
 │   ├── project-card.tsx        # Project display
 │   ├── blog-card.tsx           # Blog post preview
 │   └── mdx-components.tsx      # Custom MDX rendering
@@ -207,13 +251,26 @@ Not in a CMS, not in MDX, not in JSON files. They change rarely and benefit
 from type safety.
 
 ```typescript
-// Example shape
+// Example shapes
 type Experience = {
   role: string;
   company: string;
   period: string;
   highlights: string[];
   stack?: string[];
+  accentColor?: string;  // org color for timeline border
+  isGradient?: boolean;  // true for LIAO rainbow
+};
+
+type CommunityEntry = {
+  title: string;
+  context: string;
+  date: string;
+  image: string;
+  link?: string;
+  accentColor?: string;
+  isGradient?: boolean;
+  badge?: string;
 };
 ```
 

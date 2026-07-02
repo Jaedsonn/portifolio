@@ -14,6 +14,10 @@ export type Experience = {
   stack?: string[];
   /** Collapsed by default on the timeline (e.g. older / less central roles). */
   collapsed?: boolean;
+  /** CSS var name for the left accent border/tint, e.g. "var(--accent-infojr)". */
+  accentColor?: string;
+  /** true → LIAO rainbow gradient border/tint instead of a solid accentColor. */
+  isGradient?: boolean;
 };
 
 export type CommunityEntry = {
@@ -25,7 +29,12 @@ export type CommunityEntry = {
   width: number;
   height: number;
   link?: string;
-  highlight?: boolean;
+  /** CSS var name for the bottom accent border, e.g. "var(--accent-semcomp)". */
+  accentColor?: string;
+  /** true → LIAO rainbow gradient border instead of a solid accentColor. */
+  isGradient?: boolean;
+  /** Highlight badge, e.g. "🏆 2º Lugar" for LugoBots. */
+  badge?: string;
 };
 
 export type StackGroup = {
@@ -88,6 +97,7 @@ export const EXPERIENCES: Experience[] = [
       "Integração de APIs, processamento assíncrono e manutenção de sistemas em produção.",
     ],
     stack: ["NestJS", "TypeScript", "Node.js", "PostgreSQL"],
+    accentColor: "var(--accent-default)",
   },
   {
     role: "Instrutor de Algoritmos",
@@ -98,6 +108,7 @@ export const EXPERIENCES: Experience[] = [
       "Elaboração de material didático e acompanhamento de exercícios práticos.",
     ],
     stack: ["C++", "Python"],
+    accentColor: "var(--accent-default)",
   },
   {
     role: "Membro Fundador · Coordenador de Ciência de Dados",
@@ -108,6 +119,8 @@ export const EXPERIENCES: Experience[] = [
       "Coordenação da frente de ciência de dados: projetos, estudos e o evento BAIA.",
     ],
     stack: ["Python", "scikit-learn", "pandas"],
+    accentColor: "var(--accent-liao)",
+    isGradient: true,
   },
   {
     role: "Desenvolvedor Backend & Instrutor",
@@ -118,6 +131,7 @@ export const EXPERIENCES: Experience[] = [
       "Instrução de fundamentos de desenvolvimento web e boas práticas.",
     ],
     stack: ["Node.js", "Express", "TypeScript"],
+    accentColor: "var(--accent-default)",
   },
   {
     role: "Trainee → Gerente de Projetos",
@@ -128,6 +142,7 @@ export const EXPERIENCES: Experience[] = [
       "Gestão de escopo, prazos e entregas junto a clientes reais.",
     ],
     collapsed: true,
+    accentColor: "var(--accent-infojr)",
   },
 ];
 
@@ -151,7 +166,8 @@ export const COMMUNITY: CommunityEntry[] = [
     image: "/images/community/lugobots.jpeg",
     width: 960,
     height: 1280,
-    highlight: true,
+    accentColor: "var(--accent-infojr)",
+    badge: "🏆 2º Lugar",
   },
   {
     title: "Hackathon+ TJBA — Tribunal de Justiça da Bahia",
@@ -161,6 +177,7 @@ export const COMMUNITY: CommunityEntry[] = [
     image: "/images/community/hackathon-tjba.jpeg",
     width: 1024,
     height: 472,
+    accentColor: "var(--accent-default)",
   },
   {
     title: "SEMCOMP",
@@ -169,6 +186,7 @@ export const COMMUNITY: CommunityEntry[] = [
     image: "/images/community/semcomp.jpeg",
     width: 1280,
     height: 853,
+    accentColor: "var(--accent-semcomp)",
   },
   {
     title: "BAIA",
@@ -177,6 +195,8 @@ export const COMMUNITY: CommunityEntry[] = [
     image: "/images/community/baia.jpeg",
     width: 1500,
     height: 1000,
+    accentColor: "var(--accent-liao)",
+    isGradient: true,
   },
   {
     title: "Tomorrow UFBA",
@@ -185,6 +205,7 @@ export const COMMUNITY: CommunityEntry[] = [
     image: "/images/community/grupro.jpeg",
     width: 1600,
     height: 1200,
+    accentColor: "var(--accent-default)",
   },
 ];
 
