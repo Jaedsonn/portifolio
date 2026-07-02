@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
       {/* Intro (spec §3.1) */}
-      <section id="intro" className="scroll-mt-20">
+      <section id="intro" className="scroll-mt-20 mb-10">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {IDENTITY.name}
         </h1>

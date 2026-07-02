@@ -8,7 +8,7 @@ function Entry({ item }: { item: Experience }) {
   return (
     <li className="relative border-l border-foreground/15 pb-8 pl-6 last:pb-0">
       {/* Timeline node */}
-      <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-foreground/30" />
+      <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-foreground" />
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h3 className="font-medium">{item.role}</h3>
         <span className="text-sm text-foreground/50">{item.period}</span>

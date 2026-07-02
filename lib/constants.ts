@@ -91,7 +91,7 @@ export const EXPERIENCES: Experience[] = [
   },
   {
     role: "Instrutor de Algoritmos",
-    company: "GRUPRO",
+    company: "Tomorrow / IC UFBA",
     period: "2024",
     highlights: [
       "Ministrei aulas de algoritmos e resolução de problemas para estudantes.",
@@ -179,7 +179,7 @@ export const COMMUNITY: CommunityEntry[] = [
     height: 1000,
   },
   {
-    title: "GRUPRO",
+    title: "Tomorrow UFBA",
     context: "Ensinando algoritmos e resolução de problemas em turma presencial.",
     date: "2024",
     image: "/images/community/grupro.jpeg",
