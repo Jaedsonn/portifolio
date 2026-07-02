@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Sidebar } from "@/components/sidebar";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,10 +17,33 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const TITLE = "Jaedson Barbosa Macedo — Desenvolvedor Backend";
+const DESCRIPTION =
+  "Desenvolvedor backend com foco em modelagem de domínio, autorização e performance de dados.";
+
 export const metadata: Metadata = {
-  title: "Jaedson Barbosa Macedo — Desenvolvedor Backend",
-  description:
-    "Desenvolvedor backend com foco em modelagem de domínio, autorização e performance de dados.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s — Jaedson Barbosa Macedo",
+  },
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: SITE_NAME,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({

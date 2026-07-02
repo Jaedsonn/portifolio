@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   COMMUNITY,
@@ -8,8 +9,10 @@ import {
   SOCIALS,
   STACK,
 } from "@/lib/constants";
+import { getLatestPosts } from "@/lib/blog";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { ProjectCard } from "@/components/project-card";
+import { BlogCard } from "@/components/blog-card";
 
 function Section({
   id,
@@ -34,6 +37,8 @@ function Section({
 }
 
 export default function Home() {
+  const latestPosts = getLatestPosts(3);
+
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
       {/* Intro (spec §3.1) */}
@@ -123,11 +128,28 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Writing (spec §3.5) — placeholder; real preview lands in Phase 2 */}
+      {/* Writing (spec §3.5) — latest 3 posts + link to /blog */}
       <Section id="writing" title="Escrita">
-        <p className="text-sm text-foreground/60">
-          Seção em construção — os primeiros posts do blog chegam na Fase 2.
-        </p>
+        {latestPosts.length === 0 ? (
+          <p className="text-sm text-foreground/60">
+            Os primeiros posts do blog chegam em breve.
+          </p>
+        ) : (
+          <>
+            <div>
+              {latestPosts.map((post) => (
+                <BlogCard key={post.slug} post={post} showTags={false} />
+              ))}
+            </div>
+            <Link
+              href="/blog"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm text-foreground/70 transition-colors hover:text-foreground"
+            >
+              Ver todos os posts
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </>
+        )}
       </Section>
 
       {/* Projects (spec §3.6) */}
