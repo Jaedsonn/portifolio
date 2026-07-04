@@ -46,7 +46,7 @@ export function Hero() {
       >
         <a
           href="#projects"
-          className="brand-gradient-bg inline-flex items-center justify-center gap-2 rounded-full px-5 py-[11px] text-[13.5px] font-semibold text-brand-ink shadow-[0_6px_20px_-8px_rgba(53,200,138,0.55)] transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-[0_10px_26px_-8px_rgba(53,200,138,0.7)]"
+          className="brand-gradient-bg inline-flex items-center justify-center gap-2 rounded-full px-5 py-[11px] text-[13.5px] font-semibold text-brand-ink"
         >
           Ver projetos →
         </a>

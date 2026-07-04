@@ -145,7 +145,7 @@ export default function Home() {
           })}
         </div>
         <p className="mt-10 font-mono text-[11px] tracking-[0.06em] text-foreground/30">
-          © 2026 Jaedson Barbosa Macedo — feito com café e algoritmos.
+          © 2026 Jaedson Barbosa Macedo
         </p>
       </section>
 

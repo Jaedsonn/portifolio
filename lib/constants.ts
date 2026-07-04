@@ -59,7 +59,7 @@ export const IDENTITY = {
   lastName: "Barbosa Macedo",
   eyebrow: "Desenvolvedor Backend · Disponível para projetos",
   tagline:
-    "Construo APIs e sistemas de dados onde o modelo de domínio encontra a performance — autorização, consultas e processamento em background.",
+    "Construo APIs e sistemas de dados onde o modelo de domínio encontra a performance, autorização, consultas e processamento em background.",
   location: "Salvador · Bahia · BR",
   portrait: "/images/hero/portrait.jpg",
   photoCaption: {
@@ -106,7 +106,7 @@ export const EXPERIENCES: Experience[] = [
       "Desenvolvimento de features backend e frontend em produtos para clientes.",
       "Integração de APIs, processamento assíncrono e manutenção de sistemas em produção.",
     ],
-    stack: ["NestJS", "TypeScript", "Node.js", "PostgreSQL"],
+    stack: ["Ruby on Rails", "SideKiq", "PostgreSQL"],
   },
   {
     role: "Instrutor de Programação",
@@ -212,14 +212,14 @@ export const PROJECTS: Project[] = [
   {
     name: "Payment Records API",
     description:
-      "API para registro e consulta de pagamentos, com foco em modelagem de domínio e autorização — a regra vive na entidade, não no controller.",
+      "API para registro e consulta de pagamentos, com foco em modelagem de domínio e autorização",
     stack: ["NestJS", "TypeScript", "PostgreSQL"],
     github: "https://github.com/Jaedsonn/payment_records",
     span: 2,
   },
   {
     name: "Lapadarie",
-    description: "Projeto web com backend em Node.js e integração de dados.",
+    description: "Projeto web com backend em Node.js e integração de dados",
     stack: ["Node.js", "TypeScript"],
     github: "https://github.com/Jaedsonn/lapadarie-back",
     span: 1,
@@ -227,7 +227,7 @@ export const PROJECTS: Project[] = [
   {
     name: "Problem Solving",
     description:
-      "Soluções de programação competitiva — algoritmos e estruturas de dados.",
+      "Soluções de programação competitiva — algoritmos e estruturas de dados",
     stack: ["C++", "Python"],
     github: "https://github.com/Jaedsonn/ProblemSolving",
     span: 1,
