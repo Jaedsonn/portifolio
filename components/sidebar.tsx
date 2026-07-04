@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Mail, Menu, X } from "lucide-react";
+import { Mail } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
-import { IDENTITY, SOCIALS } from "@/lib/constants";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SOCIALS } from "@/lib/constants";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 
-/** Home-page anchor sections (spec §3.1). */
+/** Home-page anchor sections (spec §3). */
 const NAV = [
   { label: "Início", href: "/#intro" },
   { label: "Experiência", href: "/#experience" },
@@ -25,7 +24,9 @@ const SOCIAL_ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   Email: Mail,
 };
 
-function SocialRow() {
+function SocialRow({ size = "sm" }: { size?: "sm" | "md" }) {
+  const box = size === "md" ? "h-9 w-9 rounded-lg" : "h-9 w-9 rounded-md";
+  const icon = size === "md" ? "h-[18px] w-[18px]" : "h-[17px] w-[17px]";
   return (
     <div className="flex items-center gap-1">
       {SOCIALS.map((social) => {
@@ -37,9 +38,9 @@ function SocialRow() {
             aria-label={social.label}
             target={social.href.startsWith("http") ? "_blank" : undefined}
             rel="noreferrer"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground/60 transition-colors hover:bg-foreground/5 hover:text-foreground"
+            className={`inline-flex items-center justify-center text-foreground/55 transition-colors hover:bg-foreground/[0.06] hover:text-foreground ${box}`}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className={icon} />
           </a>
         );
       })}
@@ -47,87 +48,107 @@ function SocialRow() {
   );
 }
 
-function Initials() {
+function Initials({ size = 38 }: { size?: number }) {
   return (
-    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground/10 text-sm font-medium">
+    <span
+      className="inline-flex shrink-0 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.08] text-[13px] font-semibold tracking-[0.02em]"
+      style={{ height: size, width: size }}
+    >
       JM
     </span>
   );
 }
 
+/**
+ * Desktop sidebar (>900px). Persistent nav + socials + location. Hidden below
+ * the `nav` breakpoint, where MobileNav (inside <main>) takes over. Kept as a
+ * flex sibling of <main> in the layout so it forms the left rail (spec §3).
+ */
 export function Sidebar() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <>
-      {/* Mobile: sticky top bar with hamburger (spec §2 — collapses on mobile). */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-foreground/10 bg-background/90 px-4 py-3 backdrop-blur md:hidden">
-        <Link href="/#intro" className="flex items-center gap-2">
+    <aside className="sticky top-0 z-20 hidden h-screen w-[264px] shrink-0 flex-col justify-between self-start border-r border-foreground/[0.08] px-[26px] py-[34px] nav:flex">
+      <div>
+        <Link href="/#intro" className="flex items-center gap-3">
           <Initials />
-          <span className="text-sm font-medium">{IDENTITY.name}</span>
+          <span className="text-[13.5px] font-medium leading-tight">
+            Jaedson Barbosa
+            <br />
+            Macedo
+          </span>
         </Link>
-        <button
-          type="button"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground/60 hover:bg-foreground/5 hover:text-foreground"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </header>
-
-      {open && (
-        <nav className="border-b border-foreground/10 px-4 py-3 md:hidden">
-          <ul className="flex flex-col gap-1">
+        <nav className="mt-[38px]">
+          <ul className="flex flex-col gap-0.5">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-md px-2 py-2 text-sm text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                  className="block rounded-[7px] px-2.5 py-[7px] text-[13.5px] text-foreground/55 transition-colors hover:bg-foreground/5 hover:text-foreground"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-3 flex items-center justify-between border-t border-foreground/10 pt-3">
-            <SocialRow />
-            <ThemeToggle />
-          </div>
         </nav>
-      )}
+      </div>
+      <div>
+        <SocialRow />
+        <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.12em] text-foreground/30">
+          Salvador · Bahia · BR
+        </p>
+      </div>
+    </aside>
+  );
+}
 
-      {/* Desktop: persistent sidebar. */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-foreground/10 px-6 py-8 md:flex">
-        <div>
-          <Link href="/#intro" className="flex items-center gap-3">
-            <Initials />
-            <span className="text-sm font-medium leading-tight">
-              {IDENTITY.name}
-            </span>
-          </Link>
-          <nav className="mt-8">
-            <ul className="flex flex-col gap-0.5">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="block rounded-md px-2 py-1.5 text-sm text-foreground/60 transition-colors hover:bg-foreground/5 hover:text-foreground"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+/**
+ * Mobile top bar + slide-down menu (≤900px). Rendered INSIDE <main> so it forms
+ * a full-width sticky bar above the content (not a flex column beside it). Hidden
+ * at the `nav` breakpoint where the desktop sidebar takes over (spec §3).
+ */
+export function MobileNav() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="nav:hidden">
+      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-foreground/[0.08] bg-background/90 px-[18px] py-3 backdrop-blur-md">
+        <Link href="/#intro" className="flex items-center gap-2.5">
+          <Initials size={34} />
+          <span className="text-sm font-medium">Jaedson B. Macedo</span>
+        </Link>
+        <button
+          type="button"
+          aria-label="Menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex flex-col gap-1 p-2"
+        >
+          <span className="block h-[1.6px] w-5 bg-foreground" />
+          <span className="block h-[1.6px] w-5 bg-foreground" />
+          <span className="block h-[1.6px] w-5 bg-foreground" />
+        </button>
+      </header>
+
+      {open && (
+        <div className="fixed inset-x-0 top-[59px] z-40 border-b border-foreground/[0.08] bg-background px-[18px] pb-[18px] pt-3">
+          <ul className="flex flex-col gap-0.5">
+            {NAV.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-lg px-3 py-[11px] text-[15px] text-foreground/75 transition-colors hover:bg-foreground/5 hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 flex items-center gap-1.5 border-t border-foreground/[0.08] pt-3">
+            <SocialRow size="md" />
+          </div>
         </div>
-        <div className="flex items-center justify-between">
-          <SocialRow />
-          <ThemeToggle />
-        </div>
-      </aside>
-    </>
+      )}
+    </div>
   );
 }

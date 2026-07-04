@@ -21,9 +21,10 @@ export type CommunityEntry = {
   context: string;
   date: string;
   image: string;
-  /** Intrinsic image size, so Next/Image can reserve space (no layout shift). */
-  width: number;
-  height: number;
+  /** Mosaic width: 6 = full-width highlight, 3 = half (spec §3 Community). */
+  span: 3 | 6;
+  /** CSS aspect-ratio for the card, e.g. "16/9" | "4/3". */
+  ratio: string;
   link?: string;
   highlight?: boolean;
 };
@@ -38,32 +39,50 @@ export type Project = {
   description: string;
   stack: string[];
   github: string;
+  /** Grid width: 2 = full-width feature, 1 = half (spec §3 Projects). */
+  span: 1 | 2;
 };
 
 export type SocialLink = {
   label: string;
   href: string;
+  /** Displayed on the contact cards (spec §3 Contact). */
+  handle: string;
 };
 
-// --- Identity ----------------------------------------------------------------
+// --- Identity (spec §3 Hero) -------------------------------------------------
 
 export const IDENTITY = {
   name: "Jaedson Barbosa Macedo",
+  /** Split for the hero headline (2nd line is de-emphasized). */
+  firstName: "Jaedson",
+  lastName: "Barbosa Macedo",
+  eyebrow: "Desenvolvedor Backend · Disponível para projetos",
   tagline:
-    "Desenvolvedor backend com foco em modelagem de domínio, autorização e performance de dados.",
-  intro: [
-    "Experiência poliglota entre Ruby, TypeScript e Python, construindo APIs e sistemas de dados. Atuo onde o modelo de domínio encontra a performance — autorização, consultas e processamento em background.",
-    "Interessado em recuperação de informação e busca: como estruturar, indexar e ranquear dados para respostas relevantes. Fora do código, sou ativo na comunidade de tecnologia da Bahia, competindo, ensinando e organizando eventos.",
-  ],
+    "Construo APIs e sistemas de dados onde o modelo de domínio encontra a performance — autorização, consultas e processamento em background.",
+  location: "Salvador · Bahia · BR",
+  portrait: "/images/hero/portrait.jpg",
+  photoCaption: {
+    name: "Jaedson M.",
+    role: "Backend · Data · Search",
+    quote: "'do something epic'",
+  },
 } as const;
 
 // --- Contact / socials -------------------------------------------------------
 
 export const SOCIALS: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/Jaedsonn" },
-  // TODO: confirm LinkedIn URL.
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/jaedson-macedo" },
-  { label: "Email", href: "mailto:jaedsonnm@gmail.com" },
+  { label: "GitHub", href: "https://github.com/Jaedsonn", handle: "@Jaedsonn" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/jaedson-macedo",
+    handle: "jaedson-macedo",
+  },
+  {
+    label: "Email",
+    href: "mailto:jaedsonnm@gmail.com",
+    handle: "jaedsonnm@gmail.com",
+  },
 ];
 
 // --- Experience (newest first, spec §3.2) -----------------------------------
@@ -149,42 +168,41 @@ export const COMMUNITY: CommunityEntry[] = [
       "Competição nacional de futebol de robôs entre 7 universidades. Projetei algoritmos e estratégias de IA para controlar os bots.",
     date: "2025",
     image: "/images/community/lugobots.jpeg",
-    width: 960,
-    height: 1280,
+    span: 6,
+    ratio: "16/9",
     highlight: true,
   },
   {
-    title: "Hackathon+ TJBA — Tribunal de Justiça da Bahia",
-    context:
-      "Maratona de inovação de 3 dias construindo soluções para o judiciário — análise de precedentes e busca de jurisprudência.",
+    title: "Hackathon+ TJBA",
+    context: "",
     date: "Out 2025",
     image: "/images/community/hackathon-tjba.jpeg",
-    width: 1024,
-    height: 472,
+    span: 3,
+    ratio: "4/3",
   },
   {
     title: "SEMCOMP",
-    context: "Coordenação de conteúdo da Semana de Computação, pela InfoJr.",
+    context: "",
     date: "2025",
     image: "/images/community/semcomp.jpeg",
-    width: 1280,
-    height: 853,
+    span: 3,
+    ratio: "4/3",
   },
   {
     title: "BAIA",
-    context: "Organização do evento de IA e otimização promovido pela LIAO.",
+    context: "",
     date: "2024",
     image: "/images/community/baia.jpeg",
-    width: 1500,
-    height: 1000,
+    span: 3,
+    ratio: "4/3",
   },
   {
     title: "Tomorrow UFBA",
-    context: "Ensinando algoritmos e resolução de problemas em turma presencial.",
+    context: "",
     date: "2024",
     image: "/images/community/grupro.jpeg",
-    width: 1600,
-    height: 1200,
+    span: 3,
+    ratio: "4/3",
   },
 ];
 
@@ -194,21 +212,24 @@ export const PROJECTS: Project[] = [
   {
     name: "Payment Records API",
     description:
-      "API para registro e consulta de pagamentos, com foco em modelagem de domínio e autorização.",
+      "API para registro e consulta de pagamentos, com foco em modelagem de domínio e autorização — a regra vive na entidade, não no controller.",
     stack: ["NestJS", "TypeScript", "PostgreSQL"],
-    github: "https://github.com/Jaedsonn",
+    github: "https://github.com/Jaedsonn/payment_records",
+    span: 2,
   },
   {
     name: "Lapadarie",
     description: "Projeto web com backend em Node.js e integração de dados.",
     stack: ["Node.js", "TypeScript"],
-    github: "https://github.com/Jaedsonn",
+    github: "https://github.com/Jaedsonn/lapadarie-back",
+    span: 1,
   },
   {
     name: "Problem Solving",
     description:
       "Soluções de programação competitiva — algoritmos e estruturas de dados.",
     stack: ["C++", "Python"],
-    github: "https://github.com/Jaedsonn",
+    github: "https://github.com/Jaedsonn/ProblemSolving",
+    span: 1,
   },
 ];

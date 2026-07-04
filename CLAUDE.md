@@ -4,13 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current State
 
-**Phase 0 (scaffold) complete.** The Next.js app is bootstrapped and builds/deploys as an empty shell; feature work (Phase 1+) has not started. Key files:
+**v2 redesign implemented (spec §10 Phases 1–3).** Dark-first portfolio: hero with
+grayscale portrait + draggable 3D Saturn (`components/saturn.tsx`, three.js), scroll
+reveals (`components/reveal.tsx`), photo-first community mosaic, larger project cards,
+and the MDX blog. Key files:
 
-- `specs/specs.md` — the full, authoritative spec for the site. **Read it before writing any code.** It defines the design principles, information architecture, tech stack, project structure, data shapes, and phased milestones.
-- `tasks/` — phased work breakdown (`phase-0`…`phase-3`), each task citing the spec section it satisfies. Do phases in order.
-- `show-cases/` — source photos for the home page's Community section, one folder per event/activity (`lugobots`, `hackathon-tj`, `semcomp`, `BAIA`, `infojr`, `avantsoftware`, `instrutor-tomorrow`, `LIAO`). Filenames are descriptive (in Portuguese). These are raw assets to be curated into `public/images/community/` when that section is built.
+- `specs/specs.md` — the full, authoritative spec (v2). **Read it before writing any code.**
+- `specs/Jaedson Barbosa - Portfolio.html` — the reference design bundle the v2 build
+  was ported from (a self-contained React/Babel page; the real markup + Saturn three.js
+  live in the JSON-serialized `__bundler/template` on the last `<script>` line).
+- `tasks/` — original phased work breakdown; historical.
+- `show-cases/` — raw source photos for the Community section, curated into
+  `public/images/community/`. The hero portrait lives in `public/images/hero/`.
 
-Stack as scaffolded: **Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, TypeScript.** `next-themes` + `lucide-react` installed. Dark mode is class-based (`components/theme-provider.tsx`, wired in `app/layout.tsx`). Tailwind v4 is configured CSS-first in `app/globals.css` (`@theme` + `@custom-variant dark`) — there is **no `tailwind.config.ts`**.
+Stack: **Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, TypeScript,
+three.js.** `lucide-react` for icons. **Dark-first, no theme toggle** — the dark palette
+lives on `:root` in `app/globals.css` (`@theme` CSS-first; there is **no `tailwind.config.ts`**
+and **no `next-themes`**). A custom `--breakpoint-nav` (900px) collapses the sidebar to a
+mobile top bar; `--breakpoint-cta` (520px) makes the hero CTAs full-width.
 
 When building features, follow the structure and choices in `specs/specs.md` rather than inventing your own.
 
@@ -24,15 +35,15 @@ A personal portfolio + technical blog for Jaedson Barbosa Macedo (backend develo
 - **Content vs. data split:**
   - Structured data (experience, projects, stack, community entries) lives in `lib/constants.ts` as typed arrays — changes rarely, benefits from type safety. Not in a CMS, not in JSON.
   - Blog posts are the *only* file-based content: MDX in `content/blog/`, with frontmatter (`title`, `date`, `description`, `tags`, `published`). `lib/blog.ts` handles parsing/sorting/frontmatter.
-- **Layout:** one root layout with a persistent sidebar (nav + external links + theme toggle); home is a single scrollable page of anchored sections; blog is `/blog` (list) and `/blog/[slug]` (post).
-- **Styling:** Tailwind CSS, `next-themes` for dark/light (system pref + toggle, no third option), Inter/Geist variable font, `lucide-react` icons.
+- **Layout:** one root layout with a persistent sidebar (nav + external links + location); home is a single scrollable page of anchored sections; blog is `/blog` (list) and `/blog/[slug]` (post).
+- **Styling:** Tailwind CSS v4, **dark-first (no theme toggle)**, Geist Sans/Mono variable fonts, `lucide-react` icons + inline brand SVGs.
 - **Blog rendering:** MDX (next-mdx-remote or similar) + `rehype-pretty-code` for syntax highlighting; auto TOC and reading time.
 
 ## Non-negotiable Design Constraints
 
 These come from the spec and should shape every UI decision:
 
-- **Content over decoration** — no animations, gradients, particle backgrounds, or icon grids. Typography-driven, ~65ch measure.
+- **Content over decoration, with intentional motion (v2).** Base is monochrome and typography-driven. Motion is *subtle and purposeful* only: scroll-reveal (fade + translate), short hovers, and the single 3D Saturn island — no particle backgrounds, flashy gradients, aggressive parallax, or icon grids. Respect `prefers-reduced-motion`.
 - The Stack section is a grouped list/table by domain, **not** a logo grid.
 - The Community section is **photo-first** (the photos are the point; text is secondary). The LugoBots entry (2nd place national championship) is the highlight card and gets visual emphasis.
 - **Explicitly out of scope for now:** comments, newsletter, analytics, RSS, i18n, blog search, admin panel, any CMS or database.

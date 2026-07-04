@@ -13,50 +13,55 @@ function formatDate(date: string): string {
 }
 
 /**
- * Post preview, used on the blog list and the home Writing section (spec §3.5,
- * §4). `showTags` is off on the home preview to keep that section compact.
+ * Post preview row, used on the blog list and the home Writing section (spec §3
+ * Section 4, §4). `showTags` is off on the compact home preview.
  */
 export function BlogCard({
   post,
   showTags = true,
   showReadingTime = false,
+  reveal = false,
 }: {
   post: PostMeta;
   showTags?: boolean;
-  /** Off on the compact home preview (spec §3.5: title + date + description). */
   showReadingTime?: boolean;
+  reveal?: boolean;
 }) {
   return (
-    <article className="group border-t border-foreground/10 py-6 first:border-t-0 first:pt-0">
-      <Link href={`/blog/${post.slug}`} className="block">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="font-medium leading-snug group-hover:text-foreground/70">
-            {post.title}
-          </h3>
-          <div className="flex shrink-0 items-baseline gap-2 text-xs text-foreground/50">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {showReadingTime && (
-              <>
-                <span aria-hidden>·</span>
-                <span>{post.readingTime}</span>
-              </>
-            )}
-          </div>
+    <Link
+      href={`/blog/${post.slug}`}
+      {...(reveal ? { "data-reveal": true } : {})}
+      className="group block border-t border-foreground/[0.08] py-[22px] no-underline"
+    >
+      <div className="flex items-baseline justify-between gap-4">
+        <h3 className="m-0 text-[17px] font-semibold text-foreground transition-colors group-hover:text-foreground/70">
+          {post.title}
+        </h3>
+        <div className="flex shrink-0 items-baseline gap-2 font-mono text-[11.5px] text-foreground/45">
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {showReadingTime && (
+            <>
+              <span aria-hidden>·</span>
+              <span>{post.readingTime}</span>
+            </>
+          )}
         </div>
-        <p className="mt-1.5 text-sm text-foreground/70">{post.description}</p>
-        {showTags && post.tags.length > 0 && (
-          <ul className="mt-3 flex flex-wrap gap-1.5">
-            {post.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded border border-foreground/10 px-2 py-0.5 text-xs text-foreground/60"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
-      </Link>
-    </article>
+      </div>
+      <p className="mt-2 max-w-[640px] text-[13.5px] leading-[1.55] text-foreground/[0.62]">
+        {post.description}
+      </p>
+      {showTags && post.tags.length > 0 && (
+        <ul className="mt-3.5 flex flex-wrap gap-1.5">
+          {post.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-md border border-foreground/[0.12] px-2 py-[3px] font-mono text-[11px] text-foreground/55"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Link>
   );
 }

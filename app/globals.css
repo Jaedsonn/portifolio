@@ -1,14 +1,8 @@
 @import "tailwindcss";
 
-/* next-themes toggles the `dark` class on <html>; wire Tailwind's dark: variant to it. */
-@custom-variant dark (&:where(.dark, .dark *));
-
+/* v2 is dark-first (spec §2): the dark palette is the identity, so it lives on
+   :root — no theme toggle, no `dark` class. A light theme may return later. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-.dark {
   --background: #0a0a0a;
   --foreground: #ededed;
 }
@@ -18,12 +12,83 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Sidebar collapses to a mobile top bar at 900px (spec §3). */
+  --breakpoint-nav: 56.25rem;
+  /* Below 520px the hero CTAs go full-width (spec §3 Hero). */
+  --breakpoint-cta: 32.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* Motion primitives referenced by the hero / reveal (spec §4A). */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Scroll-reveal: elements start hidden and animate in via IntersectionObserver
+   (spec §4A). Pre-hidden in CSS so there's no flash before JS wires up. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect reduced-motion: no reveal animation, nothing hidden (spec §4A). */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* --- MDX prose extras ------------------------------------------------------ */
@@ -47,10 +112,9 @@ body {
 
 [data-rehype-pretty-code-figure] pre {
   overflow-x: auto;
-  border-radius: 0.5rem;
-  border: 1px solid var(--color-foreground-10, rgba(0, 0, 0, 0.1));
-  border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
-  background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  border-radius: 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background: #111;
   padding: 1rem 0;
   font-size: 0.85rem;
   line-height: 1.65;
@@ -79,9 +143,7 @@ body {
   color: color-mix(in srgb, var(--foreground) 55%, transparent);
 }
 
+/* Dark-first: always use the dark Shiki token colors. */
 [data-rehype-pretty-code-figure] span[data-line] span {
-  color: var(--shiki-light);
-}
-.dark [data-rehype-pretty-code-figure] span[data-line] span {
   color: var(--shiki-dark);
 }

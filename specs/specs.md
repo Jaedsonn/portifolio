@@ -1,4 +1,9 @@
-# Portfolio Website — Spec Document
+# Portfolio Website — Spec Document (v2)
+
+> **v2 (redesign).** Da estética de "currículo virtual" para um **site de
+> portfólio**: mantém o minimalismo P&B, mas ganha um hero com foto + planeta
+> 3D (Saturno), motion sutil no scroll, a seção de comunidade como galeria
+> visual e cards de projeto maiores. Dark-first. O blog permanece.
 
 ## 1. Overview
 
@@ -7,162 +12,192 @@ The site serves two purposes: present professional identity to recruiters/peers,
 and host a blog for technical writing.
 
 Built with Next.js (App Router). Static-first, minimal dependencies, fast.
+A partir da v2, uma única ilha de interatividade (o planeta 3D) e um punhado de
+animações de revelação no scroll — o resto continua estático.
 
 ---
 
 ## 2. Design Principles
 
-- **Content over decoration**: no animations, no gradients, no particle backgrounds.
-  Text-driven layout. The writing is the product.
-- **One-column main content with persistent sidebar**: sidebar handles navigation,
-  main area holds everything else. Mobile: sidebar collapses into top nav or hamburger.
-- **Dark/light mode**: respects system preference, toggleable. No third option.
-- **Typography-first**: good font pairing, proper line-height, readable measure (~65ch).
-  No walls of text, no icon grids.
+- **Minimalismo com presença.** A base continua monocromática (preto/branco,
+  tipografia forte, muito respiro). O que muda: a página agora tem *momentos* —
+  um hero que prende, imagens em destaque, transições. Minimalista ≠ chapado.
+- **Motion sutil e intencional.** Revelação suave (fade + translate) das seções
+  ao entrar na viewport; hovers discretos; um elemento 3D que reage ao usuário.
+  Nada de partículas, gradientes chamativos ou parallax agressivo.
+- **Dark-first.** O tema escuro é o padrão e define a identidade do site
+  (`#0a0a0a` de fundo, `#ededed` de texto). Um tema claro opcional pode voltar
+  depois (ver §11), mas não é o foco da v2.
+- **Foto-primeiro onde importa.** Hero e Comunidade usam imagens reais (em P&B)
+  como elemento principal — mostram a pessoa, não só o texto.
+- **Typography-first.** Geist Sans para o corpo, Geist Mono para rótulos, datas
+  e código. Boa entrelinha, medida legível, sem paredes de texto.
 
 ---
 
 ## 3. Information Architecture
 
-### Sidebar (persistent, all pages)
-- Name/avatar (small)
-- Nav links to each section (scroll-based on home, direct links on other pages)
-- External links: GitHub, LinkedIn, Email
-- Theme toggle (dark/light)
+### Sidebar (persistente no desktop)
+- Avatar (iniciais "JM") + nome.
+- Nav para cada seção (scroll suave na home; volta para a home a partir do blog).
+- Links externos: GitHub, LinkedIn, Email.
+- Localização ("Salvador · Bahia · BR").
+- **Sem toggle de tema na v2** (dark-first). Reintroduzir se o tema claro voltar.
 
-### Home Page (single scrollable page, anchored sections)
+### Mobile (≤ 900px)
+- A sidebar colapsa em um **top bar fixo** com avatar + nome + menu hambúrguer.
+- O menu abre um painel com os links de nav e os ícones sociais.
 
-#### Section 1: Intro
-- One-liner identity: "Backend developer focused on domain modeling,
-  authorization, and data performance."
-- 2-3 sentences of context: polyglot experience, current work, what I'm
-  interested in (IR/search).
-- Not a biography. Not a summary paragraph. A positioning statement.
+### Home Page (página única, seções ancoradas)
 
-#### Section 2: Experience
-- Timeline layout (vertical), most recent first.
-- Each entry: role title, company/org, date range, 2-3 bullet highlights (not full CV).
-- Entries:
-  - Escavador — Search team (when applicable)
-  - Avantsoft — Full Stack Intern
-  - GRUPRO — Algorithm Instructor
-  - LIAO — Founding Member | Data Science Coordinator (first AI & Optimization league at UFBA)
-  - Tomorrow/IC UFBA — Backend Developer & Instructor
-  - InfoJr — Trainee → Project Manager (collapsed, expandable)
+#### Section 0: Hero *(novo)*
+- **Coluna de texto:** eyebrow em mono ("Desenvolvedor Backend · Disponível para
+  projetos"), nome em tipografia grande (`clamp(40–74px)`), tagline curta, e dois
+  CTAs — "Ver projetos" (sólido) e "Entrar em contato" (contorno).
+- **Banda foto + planeta:** grid de duas colunas.
+  - **Esquerda:** retrato do Jaedson em P&B (grayscale + leve contraste), com um
+    overlay/legenda no rodapé.
+  - **Direita:** **Saturno em 3D** (ver §4A) renderizado sobre um fundo radial
+    escuro; arrastável.
+- No mobile a banda empilha (foto em cima, planeta embaixo) e os CTAs viram
+  largura total abaixo de 520px.
 
-#### Section 3: Stack
-- NOT an icon grid. A short table or grouped list organized by domain:
+#### Section 1: Experience
+- Timeline vertical, mais recente primeiro.
+- Cada entrada: cargo, empresa/org, período (mono), 2–3 bullets, linha de stack.
+- Entradas: Avantsoft (Estágio Full Stack) · Tomorrow/IC UFBA (Instrutor de
+  Algoritmos) · LIAO (Membro Fundador / Coord. Ciência de Dados) · Tomorrow/IC
+  UFBA (Backend & Instrutor) · InfoJr (Trainee → Gerente de Projetos).
+
+#### Section 2: Stack
+- **Não é grade de logos.** Grid de 2 colunas (1 no mobile) com quatro grupos,
+  cada item como um "chip" de contorno:
   - Backend: Rails, NestJS, Express, Node.js, Sidekiq, Redis
-  - Languages: TypeScript, Ruby, Python, C++, SQL
-  - Data: PostgreSQL, scikit-learn, pandas
+  - Linguagens: TypeScript, Ruby, Python, C++, SQL
+  - Dados: PostgreSQL, scikit-learn, pandas
   - Infra: Docker, AWS, GCP, GitHub Actions
-- Each group is one line. No logos. Clean.
 
-#### Section 4: Community
-- Grid of cards (2-3 columns desktop, 1 mobile), each with:
-  - A photo (you competing, teaching, at the event)
-  - Event/activity name
-  - One line of context
-  - Date
-- Entries:
-  - **LugoBots — 2nd Place, National Championship** — photo from the competition.
-    This is a highlight card: bot soccer programming competition between 7
-    universities. Designing algorithms and AI strategies to control bots.
-    Deserves visual emphasis (slightly larger card or a trophy/medal badge).
-  - **Hackathon+ TJBA — Tribunal de Justiça da Bahia (Oct 2025)** — photo from
-    the event. 3-day innovation marathon building tech solutions for the judiciary
-    (precedent analysis, jurisprudence search). Connects to IR/search narrative.
-  - SEMCOMP (InfoJr) — photo from the event
-  - BAIA (LIAO) — photo from the event
-  - GRUPRO — photo teaching algorithms
-  - Any future talks, workshops, or meetups
-- This section is visual-first: photos are the main element, text is secondary.
-  It breaks the text-heavy flow of the page and shows you're active in the
-  community, not just behind a screen.
-- Data lives in `lib/constants.ts` alongside experiences:
+#### Section 3: Community *(agora galeria visual)*
+- **Galeria em mosaico** (grid de 6 colunas no desktop; 1 no mobile), foto-primeiro.
+  - **LugoBots — 2º Lugar, Campeonato Nacional** é o **card de destaque**:
+    largura total (`span 6`, aspecto 16/9), badge "★ Destaque" e uma linha de
+    contexto visível. Programação de futebol de robôs entre 7 universidades.
+  - Demais cards (`span 3`, aspecto 4/3), só título + data sobre a imagem, com o
+    contexto no card de destaque: Hackathon+ TJBA · SEMCOMP · BAIA · Tomorrow UFBA.
+- Todas as imagens em P&B (grayscale) com overlay em degradê para legibilidade;
+  leve realce no hover.
+- Dados em `lib/constants.ts`:
 
 ```typescript
 type CommunityEntry = {
   title: string;
-  context: string;       // "2nd place — National bot soccer championship"
+  context: string;
   date: string;
-  image: string;         // path to /public/images/community/
-  link?: string;         // optional: event page, post, etc.
-  highlight?: boolean;   // true for achievements like LugoBots
+  image: string;         // /public/images/community/
+  span: 3 | 6;           // largura no mosaico (6 = destaque full-width)
+  ratio: string;         // "16/9" | "4/3"
+  link?: string;
+  highlight?: boolean;   // true = badge + contexto visível
 };
 ```
 
-#### Section 5: Writing (blog preview)
-- Latest 3 blog posts, title + date + one-line description.
-- "See all posts →" link to /blog.
+#### Section 4: Writing (preview do blog)
+- Últimos posts: título + data + descrição, cada linha clicável abre o post.
+- Botão "Ver todos os posts →" abre a listagem do blog.
 
-#### Section 6: Projects
-- 2-3 featured projects with: name, one-line description, stack tags, GitHub link.
-- Payment Records API
-- Lapadarie
-- Problem Solving (competitive programming)
+#### Section 5: Projects *(cards maiores)*
+- Grid de 2 colunas; o projeto principal ocupa a linha inteira (`span 2`).
+- Cada card: nome (maior), ícone do GitHub, descrição, tags de stack em mono,
+  hover com elevação sutil. Link para o repositório real.
+- Payment Records API (destaque) · Lapadarie · Problem Solving.
 
-#### Section 7: Contact
-- Simple: email, LinkedIn, GitHub. No contact form (nobody uses them).
+#### Section 6: Contact
+- Grid de cards de contato (email, LinkedIn, GitHub) com handle à direita.
+  Sem formulário. Rodapé com © e uma linha de assinatura.
 
 ---
 
 ## 4. Blog
 
+Sem mudanças de escopo em relação à v1 — apenas alinhado ao visual dark.
+
 ### Route structure
-- `/blog` — list of all posts, sorted by date (newest first)
-- `/blog/[slug]` — individual post
+- `/blog` — lista de todos os posts, do mais novo para o mais antigo.
+- `/blog/[slug]` — post individual.
 
 ### Content management
-- MDX files stored in `/content/blog/` directory in the repo.
-- No CMS, no database. Posts are committed to the repo.
-- Each MDX file has frontmatter:
+- Arquivos MDX em `/content/blog/`. Sem CMS, sem banco. Frontmatter:
 
 ```yaml
 ---
 title: "Post Title"
 date: "2026-07-15"
-description: "One-line summary for the list page and SEO."
+description: "Resumo de uma linha para a lista e SEO."
 tags: ["algorithms", "ruby", "backend"]
 published: true
 ---
 ```
 
 ### Blog list page (`/blog`)
-- Title, date, description, tags for each post.
-- Optional: filter by tag (client-side, no routing needed).
-- No pagination initially (add when >20 posts).
+- Título, data, tempo de leitura, descrição e tags por post.
+- Filtro por tag (client-side, sem rota).
+- Botão "← Voltar" para a home.
 
 ### Blog post page (`/blog/[slug]`)
-- Rendered MDX with:
-  - Code blocks with syntax highlighting (rehype-pretty-code or similar)
-  - Headings with anchor links
-  - Inline code, bold, italic, links, images, blockquotes
-  - Table of contents (auto-generated from headings, optional sidebar or top)
-- Post metadata: title, date, tags, estimated reading time.
-- "← Back to all posts" link.
-- No comments system (use LinkedIn/Twitter for discussion).
+- MDX renderizado: blocos de código com syntax highlighting, headings com
+  âncoras, inline code, negrito/itálico/links, blockquotes, tabelas.
+- Metadados: data, tempo de leitura.
+- "← Todos os posts".
+
+---
+
+## 4A. Elemento 3D — Saturno *(novo)*
+
+O ponto focal do hero. Precisa ser leve, monocromático e coerente com o
+minimalismo.
+
+- **Engine:** `three.js` (WebGL), montado em um contêiner do hero. Renderer com
+  `alpha: true` (fundo transparente sobre o card).
+- **Corpo do planeta:** esfera com **textura procedural** gerada em `<canvas>` —
+  bandas latitudinais em tons de cinza, leve turbulência e uma "tempestade"
+  (mancha oval clara). Sem cor: mantém o P&B. Usada como `map` e `bumpMap`.
+- **Anéis:** `RingGeometry` com UVs remapeados para o raio, textura de anel
+  procedural com bandas e lacunas (divisão de Cassini). Material transparente,
+  `DoubleSide`.
+- **Inclinação:** grupo `planeta + anéis` com tilt axial; iluminação direcional
+  lateral cria o terminador (sombra), com pouca luz ambiente.
+- **Interação:** rotação automática lenta; **arrastar** (mouse/touch) gira o
+  planeta e ajusta a abertura dos anéis. `requestAnimationFrame` cancelado no
+  unmount; redimensiona com o contêiner.
+- **Fallback / performance:** se o WebGL não iniciar, o card apenas fica no fundo
+  escuro (sem quebra). Textura gerada uma vez; sem assets externos.
+
+### Motion (site todo)
+- **Scroll reveal:** elementos com `data-reveal` começam com opacidade 0 +
+  `translateY`, e revelam via `IntersectionObserver` com stagger leve.
+- **Hover:** botões, cards de projeto e imagens da galeria têm transições curtas.
+- Respeitar `prefers-reduced-motion` (desativar reveals/auto-rotação) — *a fazer*.
 
 ---
 
 ## 5. Tech Stack
 
-| Layer          | Choice                        | Rationale                                    |
-|----------------|-------------------------------|----------------------------------------------|
-| Framework      | Next.js 14+ (App Router)      | SSG for performance, familiar ecosystem      |
-| Styling        | Tailwind CSS                  | Already in your stack, utility-first          |
-| Content        | MDX (next-mdx-remote or similar) | Markdown + components, no DB needed       |
-| Syntax highlight | rehype-pretty-code          | Good theme support, performant               |
-| Dark mode      | next-themes                   | System preference + toggle, minimal setup    |
-| Deployment     | Vercel                        | Zero-config for Next.js, free tier is enough |
-| Font           | Inter or Geist (variable)     | Clean, readable, modern                      |
-| Icons          | lucide-react                  | Lightweight, consistent                      |
+| Layer            | Choice                          | Rationale                                   |
+|------------------|---------------------------------|---------------------------------------------|
+| Framework        | Next.js 16 (App Router)         | SSG para performance                        |
+| Styling          | Tailwind CSS v4                 | Utility-first, já no stack                   |
+| Content          | next-mdx-remote                 | Markdown + componentes, sem DB              |
+| Syntax highlight | rehype-pretty-code / shiki      | Temas dual light/dark, performático         |
+| **3D**           | **three.js**                    | Saturno do hero (WebGL, textura procedural) |
+| Dark mode        | dark-first (next-themes opcional) | Escuro é o padrão da identidade v2        |
+| Deployment       | Vercel                          | Zero-config para Next.js                    |
+| Font             | Geist Sans + Geist Mono         | Limpa, legível; mono para rótulos e código  |
+| Icons            | lucide-react + marcas inline    | Leve; GitHub/LinkedIn como SVG inline       |
 
 ### Not using
-- No CMS (Prismic, Contentful, etc.) — overkill for a personal blog.
-- No database — all content is static MDX.
-- No analytics initially — add Plausible or Umami later if needed.
-- No UI component library (shadcn, etc.) — the site is simple enough to style directly.
+- Sem CMS, sem banco (conteúdo estático em `constants.ts` + MDX).
+- Sem biblioteca de componentes de UI.
+- Sem analytics inicialmente.
 
 ---
 
@@ -170,31 +205,28 @@ published: true
 
 ```
 ├── app/
-│   ├── layout.tsx              # Root layout with sidebar
-│   ├── page.tsx                # Home (scrollable sections)
+│   ├── layout.tsx              # Root layout (sidebar + main)
+│   ├── page.tsx                # Home (hero + seções)
 │   ├── blog/
-│   │   ├── page.tsx            # Blog list
-│   │   └── [slug]/
-│   │       └── page.tsx        # Individual post
-│   └── globals.css             # Tailwind base + custom vars
+│   │   ├── page.tsx            # Lista do blog
+│   │   └── [slug]/page.tsx     # Post individual
+│   └── globals.css             # Tailwind base + vars + keyframes
 ├── components/
-│   ├── sidebar.tsx             # Persistent sidebar/nav
-│   ├── theme-toggle.tsx        # Dark/light switch
-│   ├── experience-timeline.tsx # Timeline component
-│   ├── project-card.tsx        # Project display
-│   ├── blog-card.tsx           # Blog post preview
-│   └── mdx-components.tsx      # Custom MDX rendering
-├── content/
-│   └── blog/                   # MDX files live here
-│       ├── my-first-post.mdx
-│       └── ...
+│   ├── sidebar.tsx             # Sidebar desktop + top bar/menu mobile
+│   ├── hero.tsx                # Hero: texto + foto + planeta (NOVO)
+│   ├── saturn.tsx              # Cena three.js do Saturno (NOVO, client)
+│   ├── reveal.tsx              # Wrapper de scroll-reveal (NOVO)
+│   ├── experience-timeline.tsx
+│   ├── community-gallery.tsx   # Mosaico foto-primeiro (NOVO/atualizado)
+│   ├── project-card.tsx        # Card maior
+│   ├── blog-card.tsx
+│   └── mdx-components.tsx
+├── content/blog/               # MDX
 ├── lib/
-│   ├── blog.ts                 # MDX parsing, frontmatter, sorting
-│   └── constants.ts            # Experience data, projects data, stack data
-├── public/
-│   └── images/                 # Static assets
-├── tailwind.config.ts
-├── next.config.ts
+│   ├── blog.ts
+│   └── constants.ts            # experiences, stack, community, projects, socials
+├── public/images/community/    # fotos da galeria (P&B aplicado via CSS)
+├── public/images/hero/         # retrato do hero
 └── package.json
 ```
 
@@ -202,76 +234,59 @@ published: true
 
 ## 7. Data Strategy
 
-Experience, projects, and stack data live in `lib/constants.ts` as typed arrays.
-Not in a CMS, not in MDX, not in JSON files. They change rarely and benefit
-from type safety.
-
-```typescript
-// Example shape
-type Experience = {
-  role: string;
-  company: string;
-  period: string;
-  highlights: string[];
-  stack?: string[];
-};
-```
-
-Blog posts are the only content that lives in files (MDX).
+`lib/constants.ts` mantém os dados tipados (experiências, stack, comunidade,
+projetos, socials). A `CommunityEntry` ganha `span` e `ratio` para o mosaico
+(ver §3). Posts do blog continuam sendo os únicos arquivos (MDX).
 
 ---
 
 ## 8. SEO & Meta
 
-- Each page gets: title, description, og:image (static default).
-- Blog posts get dynamic meta from frontmatter.
-- Sitemap generated at build time (next-sitemap).
-- robots.txt allowing all crawlers.
-- Canonical URLs.
+- Cada página com title, description e og:image estático.
+- Posts com meta dinâmico do frontmatter.
+- Sitemap no build, robots.txt liberando crawlers, URLs canônicas.
 
 ---
 
 ## 9. Performance Targets
 
-- All pages statically generated (SSG) at build time.
-- No client-side data fetching on home page.
-- Lighthouse: 95+ on all metrics.
-- Total JS bundle for home page: under 100KB.
-- No layout shift (fonts preloaded, images sized).
+- Páginas estáticas (SSG). Home sem data-fetching no cliente.
+- O three.js é o único JS pesado — carregar **só o Saturno como client component**
+  (idealmente `dynamic(..., { ssr: false })`) para não pesar o restante.
+- Sem layout shift: fontes pré-carregadas, imagens dimensionadas.
+- Lighthouse 90+ (o hero 3D custa alguns pontos de TBT; manter geometria leve).
 
 ---
 
 ## 10. Milestones
 
-### Phase 1 — Foundation
-- [ ] Next.js project setup with Tailwind, dark mode, fonts
-- [ ] Root layout with sidebar component
-- [ ] Home page with all sections (static content from constants)
-- [ ] Responsive: sidebar collapses on mobile
-- [ ] Deploy to Vercel
+### Phase 1 — Redesign shell
+- [x] Tema dark-first, tokens, tipografia Geist Sans/Mono
+- [x] Sidebar desktop + top bar/menu no mobile
+- [x] Hero: texto + foto (P&B) + Saturno 3D
+- [x] Responsividade completa (≤900px empilha; ≤520px CTAs full-width)
 
-### Phase 2 — Blog
-- [ ] MDX pipeline setup (parsing, rendering, syntax highlighting)
-- [ ] Blog list page
-- [ ] Blog post page with code blocks and TOC
-- [ ] Blog preview section on home page
-- [ ] First post written and published
+### Phase 2 — Seções
+- [x] Timeline de experiência
+- [x] Stack em grid de grupos
+- [x] Comunidade como galeria em mosaico (destaque LugoBots)
+- [x] Projetos em cards maiores
+- [x] Contato + rodapé
 
-### Phase 3 — Polish
-- [ ] SEO meta tags and sitemap
-- [ ] Favicon and og:image
-- [ ] Reading time calculation
-- [ ] Tag filtering on blog list
-- [ ] Final Lighthouse audit
+### Phase 3 — Blog
+- [x] Preview na home, listagem com filtro por tag, leitor de post
+- [ ] Pipeline MDX real no Next (highlight, âncoras, TOC)
+
+### Phase 4 — Polish
+- [ ] `prefers-reduced-motion` (desativar motion/3D)
+- [ ] Fallback do WebGL e lazy-load do Saturno
+- [ ] Auditoria Lighthouse final
+- [ ] og:image e favicon
 
 ---
 
 ## 11. Out of Scope (for now)
 
-- Comments/reactions on blog posts
-- Newsletter/email subscription
-- Analytics dashboard
-- RSS feed (easy to add later)
-- i18n (Portuguese/English toggle)
-- Search within blog posts
-- Admin panel
+- Tema claro / toggle (v2 é dark-first).
+- Comentários, newsletter, analytics.
+- RSS, i18n (PT/EN), busca no blog, painel admin.
