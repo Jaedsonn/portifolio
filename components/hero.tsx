@@ -4,8 +4,9 @@ import { Saturn } from "@/components/saturn";
 
 /**
  * Hero (spec §3 Section 0): eyebrow + large name + tagline + two CTAs, above a
- * two-column band — grayscale portrait on the left, draggable 3D Saturn on the
- * right. Below 900px the band stacks; below 520px the CTAs go full-width.
+ * two-column band — full-color portrait on the left, draggable 3D Saturn on the
+ * right. The surname, eyebrow marker and primary CTA carry the brand gradient
+ * (v3). Below 900px the band stacks; below 520px the CTAs go full-width.
  */
 export function Hero() {
   return (
@@ -17,7 +18,7 @@ export function Hero() {
         data-reveal
         className="mb-[26px] flex items-center gap-3"
       >
-        <span className="inline-block h-1.5 w-1.5 rounded-full bg-foreground" />
+        <span className="brand-gradient-bg inline-block h-1.5 w-1.5 rounded-full shadow-[0_0_8px_rgba(53,200,138,0.6)]" />
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/50">
           {IDENTITY.eyebrow}
         </span>
@@ -29,7 +30,7 @@ export function Hero() {
       >
         {IDENTITY.firstName}
         <br />
-        <span className="text-foreground/55">{IDENTITY.lastName}</span>
+        <span className="brand-gradient-text">{IDENTITY.lastName}</span>
       </h1>
 
       <p
@@ -45,7 +46,7 @@ export function Hero() {
       >
         <a
           href="#projects"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-[11px] text-[13.5px] font-semibold text-background transition-[transform,opacity] duration-200 hover:-translate-y-px hover:opacity-90"
+          className="brand-gradient-bg inline-flex items-center justify-center gap-2 rounded-full px-5 py-[11px] text-[13.5px] font-semibold text-brand-ink shadow-[0_6px_20px_-8px_rgba(53,200,138,0.55)] transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-[0_10px_26px_-8px_rgba(53,200,138,0.7)]"
         >
           Ver projetos →
         </a>
@@ -63,14 +64,14 @@ export function Hero() {
         className="mt-14 grid grid-cols-1 items-stretch gap-4 nav:grid-cols-[0.95fr_1.05fr] nav:gap-7"
       >
         {/* portrait */}
-        <div className="relative min-h-[300px] overflow-hidden rounded-2xl border border-foreground/10 bg-[#111] nav:min-h-[440px]">
+        <div className="group relative min-h-[300px] overflow-hidden rounded-2xl border border-foreground/10 bg-[#111] nav:min-h-[440px]">
           <Image
             src={IDENTITY.portrait}
             alt={IDENTITY.name}
             fill
             priority
             sizes="(max-width: 900px) 100vw, 45vw"
-            className="object-cover object-[50%_28%] [filter:grayscale(1)_contrast(1.06)_brightness(0.96)]"
+            className="object-cover object-[50%_28%] [filter:contrast(1.04)_brightness(0.98)_saturate(1.02)] transition-[filter,scale] duration-500 group-hover:scale-[1.04] group-hover:[filter:contrast(1.02)_brightness(1)_saturate(1.05)]"
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,0.78),rgba(10,10,10,0)_46%)]" />
           <div className="absolute inset-x-[18px] bottom-4 flex items-end justify-between">
@@ -82,7 +83,7 @@ export function Hero() {
                 {IDENTITY.photoCaption.role}
               </p>
             </div>
-            <span className="font-mono text-[10.5px] text-foreground/40">
+            <span className="font-mono text-[10.5px] text-brand-to">
               {IDENTITY.photoCaption.quote}
             </span>
           </div>

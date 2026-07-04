@@ -1,5 +1,12 @@
-# Portfolio Website — Spec Document (v2)
+# Portfolio Website — Spec Document (v3)
 
+> **v3 (cor da marca).** A base escura e o layout da v2 permanecem, mas o site
+> sai do P&B absoluto e ganha **vida com a identidade de cor da Avantsoft**
+> (empresa onde Jaedson estagiou): o gradiente **azul → verde** da camisa
+> "do something epic" vira o sistema de acento do site. As fotos passam a exibir
+> **cores originais** e o Saturno do hero é **colorido** (corpo azul, anéis
+> verdes). Nada de layout muda — é uma camada de cor sobre a v2.
+>
 > **v2 (redesign).** Da estética de "currículo virtual" para um **site de
 > portfólio**: mantém o minimalismo P&B, mas ganha um hero com foto + planeta
 > 3D (Saturno), motion sutil no scroll, a seção de comunidade como galeria
@@ -19,17 +26,28 @@ animações de revelação no scroll — o resto continua estático.
 
 ## 2. Design Principles
 
-- **Minimalismo com presença.** A base continua monocromática (preto/branco,
-  tipografia forte, muito respiro). O que muda: a página agora tem *momentos* —
-  um hero que prende, imagens em destaque, transições. Minimalista ≠ chapado.
+- **Minimalismo com presença.** A base continua escura e sóbria (fundo
+  `#0a0a0a`, texto `#ededed`, tipografia forte, muito respiro). O que muda a
+  partir da v3: uma **cor de marca** pontual dá vida — minimalista ≠ chapado
+  *nem* incolor.
+- **Cor de marca, com parcimônia (v3).** O acento vem da identidade da
+  Avantsoft — gradiente **azul `#21A9E1` → verde `#35C88A`** (da camisa
+  "do something epic"). Usado como *assinatura*, não como preenchimento: nome do
+  hero, CTA primário, marcadores da timeline, badge de destaque, avatar,
+  scrollbar, seleção e o Saturno. Um único gradiente `135deg`; sem inventá-lo
+  em cada elemento. Rótulos, textos de apoio e bordas seguem neutros.
+- **Fotos em cor original (v3).** Hero e Comunidade agora exibem as fotos com
+  suas cores reais (antes eram P&B), com leve realce de contraste/saturação no
+  hover. Mostram a pessoa e os momentos como são.
 - **Motion sutil e intencional.** Revelação suave (fade + translate) das seções
   ao entrar na viewport; hovers discretos; um elemento 3D que reage ao usuário.
   Nada de partículas, gradientes chamativos ou parallax agressivo.
 - **Dark-first.** O tema escuro é o padrão e define a identidade do site
-  (`#0a0a0a` de fundo, `#ededed` de texto). Um tema claro opcional pode voltar
-  depois (ver §11), mas não é o foco da v2.
-- **Foto-primeiro onde importa.** Hero e Comunidade usam imagens reais (em P&B)
-  como elemento principal — mostram a pessoa, não só o texto.
+  (`#0a0a0a` de fundo, `#ededed` de texto), agora com o acento azul→verde por
+  cima. Um tema claro opcional pode voltar depois (ver §11), mas não é o foco
+  da v3.
+- **Foto-primeiro onde importa.** Hero e Comunidade usam imagens reais (em cor,
+  a partir da v3) como elemento principal — mostram a pessoa, não só o texto.
 - **Typography-first.** Geist Sans para o corpo, Geist Mono para rótulos, datas
   e código. Boa entrelinha, medida legível, sem paredes de texto.
 
@@ -52,11 +70,14 @@ animações de revelação no scroll — o resto continua estático.
 
 #### Section 0: Hero *(novo)*
 - **Coluna de texto:** eyebrow em mono ("Desenvolvedor Backend · Disponível para
-  projetos"), nome em tipografia grande (`clamp(40–74px)`), tagline curta, e dois
-  CTAs — "Ver projetos" (sólido) e "Entrar em contato" (contorno).
+  projetos") com marcador em gradiente azul→verde, nome em tipografia grande
+  (`clamp(40–74px)`) — sobrenome com **gradiente azul→verde** aplicado ao texto —,
+  tagline curta, e dois CTAs: "Ver projetos" (**gradiente sólido azul→verde**) e
+  "Entrar em contato" (contorno).
 - **Banda foto + planeta:** grid de duas colunas.
-  - **Esquerda:** retrato do Jaedson em P&B (grayscale + leve contraste), com um
-    overlay/legenda no rodapé.
+  - **Esquerda:** retrato do Jaedson **em cor original** (v3; leve
+    contraste/saturação), com um overlay/legenda no rodapé ("do something epic"
+    em verde de acento).
   - **Direita:** **Saturno em 3D** (ver §4A) renderizado sobre um fundo radial
     escuro; arrastável.
 - No mobile a banda empilha (foto em cima, planeta embaixo) e os CTAs viram
@@ -80,12 +101,13 @@ animações de revelação no scroll — o resto continua estático.
 #### Section 3: Community *(agora galeria visual)*
 - **Galeria em mosaico** (grid de 6 colunas no desktop; 1 no mobile), foto-primeiro.
   - **LugoBots — 2º Lugar, Campeonato Nacional** é o **card de destaque**:
-    largura total (`span 6`, aspecto 16/9), badge "★ Destaque" e uma linha de
-    contexto visível. Programação de futebol de robôs entre 7 universidades.
+    largura total (`span 6`, aspecto 16/9), badge "★ Destaque" **em gradiente
+    azul→verde** e uma linha de contexto visível. Programação de futebol de robôs
+    entre 7 universidades.
   - Demais cards (`span 3`, aspecto 4/3), só título + data sobre a imagem, com o
     contexto no card de destaque: Hackathon+ TJBA · SEMCOMP · BAIA · Tomorrow UFBA.
-- Todas as imagens em P&B (grayscale) com overlay em degradê para legibilidade;
-  leve realce no hover.
+- Todas as imagens **em cor original** (v3) com overlay em degradê para
+  legibilidade; no hover, leve zoom + realce de contraste/saturação.
 - Dados em `lib/constants.ts`:
 
 ```typescript
@@ -153,19 +175,21 @@ published: true
 
 ## 4A. Elemento 3D — Saturno *(novo)*
 
-O ponto focal do hero. Precisa ser leve, monocromático e coerente com o
-minimalismo.
+O ponto focal do hero. Leve, coerente com o minimalismo e, a partir da v3,
+tingido com a cor de marca (azul no corpo, verde nos anéis).
 
 - **Engine:** `three.js` (WebGL), montado em um contêiner do hero. Renderer com
   `alpha: true` (fundo transparente sobre o card).
 - **Corpo do planeta:** esfera com **textura procedural** gerada em `<canvas>` —
   bandas latitudinais em tons de cinza, leve turbulência e uma "tempestade"
-  (mancha oval clara). Sem cor: mantém o P&B. Usada como `map` e `bumpMap`.
+  (mancha oval clara). A textura em cinza é **tingida em azul** (`color 0x2f8fd0`)
+  no material (v3), mantendo as bandas mas dando cor. Usada como `map` e `bumpMap`.
 - **Anéis:** `RingGeometry` com UVs remapeados para o raio, textura de anel
   procedural com bandas e lacunas (divisão de Cassini). Material transparente,
-  `DoubleSide`.
+  `DoubleSide`, **tingido em verde** (`color 0x3ecf92`, v3).
 - **Inclinação:** grupo `planeta + anéis` com tilt axial; iluminação direcional
-  lateral cria o terminador (sombra), com pouca luz ambiente.
+  lateral cria o terminador (sombra), com pouca luz ambiente e uma **luz de
+  contorno verde** suave (v3).
 - **Interação:** rotação automática lenta; **arrastar** (mouse/touch) gira o
   planeta e ajusta a abertura dos anéis. `requestAnimationFrame` cancelado no
   unmount; redimensiona com o contêiner.
@@ -225,8 +249,8 @@ minimalismo.
 ├── lib/
 │   ├── blog.ts
 │   └── constants.ts            # experiences, stack, community, projects, socials
-├── public/images/community/    # fotos da galeria (P&B aplicado via CSS)
-├── public/images/hero/         # retrato do hero
+├── public/images/community/    # fotos da galeria (cor original, v3)
+├── public/images/hero/         # retrato do hero (cor original, v3)
 └── package.json
 ```
 
@@ -282,6 +306,13 @@ projetos, socials). A `CommunityEntry` ganha `span` e `ratio` para o mosaico
 - [ ] Fallback do WebGL e lazy-load do Saturno
 - [ ] Auditoria Lighthouse final
 - [ ] og:image e favicon
+
+### Phase 5 — Cor de marca (v3)
+- [x] Sistema de acento azul→verde da Avantsoft (gradiente `135deg`)
+- [x] Assinatura de cor: nome do hero, CTA primário, marcadores da timeline,
+      badge de destaque, avatar, scrollbar, seleção
+- [x] Fotos (hero + comunidade) em cor original, com realce no hover
+- [x] Saturno colorido (corpo azul, anéis verdes, luz de contorno verde)
 
 ---
 

@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The hero's 3D focal point (spec §4A): a monochrome Saturn built with three.js.
- * Body + rings use procedural grayscale <canvas> textures (no external assets),
- * lit from the side for a terminator. Auto-rotates and is drag-to-spin.
+ * The hero's 3D focal point (spec §4A): Saturn built with three.js. Body + rings
+ * use procedural grayscale <canvas> textures (no external assets), tinted with
+ * the brand palette (v3) — blue body, green rings — and lit from the side for a
+ * terminator, with a soft green rim. Auto-rotates and is drag-to-spin.
  *
  * three.js is imported lazily inside the effect so it never touches SSR and
  * stays out of the initial bundle (spec §9). If WebGL fails, the dark card is
@@ -130,6 +131,7 @@ export function Saturn() {
         new THREE.SphereGeometry(R, 96, 96),
         new THREE.MeshStandardMaterial({
           map: bodyTex,
+          color: new THREE.Color(0x2f8fd0), // brand blue tint over grayscale bands (v3)
           bumpMap: bodyTex,
           bumpScale: 0.012,
           roughness: 1,
@@ -153,6 +155,7 @@ export function Saturn() {
         ringGeo,
         new THREE.MeshBasicMaterial({
           map: ringTex,
+          color: new THREE.Color(0x3ecf92), // brand green tint on the rings (v3)
           transparent: true,
           side: THREE.DoubleSide,
           depthWrite: false,
@@ -172,7 +175,7 @@ export function Saturn() {
       key.position.set(-2.2, 1.0, 1.7);
       scene.add(key);
       scene.add(new THREE.AmbientLight(0xffffff, 0.17));
-      const rim = new THREE.DirectionalLight(0x9fb4d4, 0.35);
+      const rim = new THREE.DirectionalLight(0x35c88a, 0.4); // green rim (v3)
       rim.position.set(2.2, -0.6, -1.2);
       scene.add(rim);
 

@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
 /* v2 is dark-first (spec §2): the dark palette is the identity, so it lives on
-   :root — no theme toggle, no `dark` class. A light theme may return later. */
+   :root — no theme toggle, no `dark` class. A light theme may return later.
+   v3 adds the Avantsoft brand accent (spec §2): a single blue→green gradient
+   used with parsimony as the site's signature. */
 :root {
   --background: #0a0a0a;
   --foreground: #ededed;
+  /* Brand accent — Avantsoft "do something epic" blue → green (spec §2/§4A). */
+  --brand-from: #21a9e1;
+  --brand-to: #35c88a;
+  --brand-gradient: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+  /* Dark ink for text sitting on the gradient (CTA, badge, avatar). */
+  --brand-ink: #04140d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand-from: var(--brand-from);
+  --color-brand-to: var(--brand-to);
+  --color-brand-ink: var(--brand-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   /* Sidebar collapses to a mobile top bar at 900px (spec §3). */
@@ -36,8 +47,24 @@ body {
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--brand-to);
+  color: var(--brand-ink);
+}
+
+/* --- Brand accent helpers (spec §2, used with parsimony) ------------------- */
+
+/* Solid gradient fill: primary CTA, highlight badge, avatar. */
+.brand-gradient-bg {
+  background: var(--brand-gradient);
+}
+
+/* Gradient applied to text (hero surname). Slightly flatter angle reads better
+   across a wide headline. */
+.brand-gradient-text {
+  background: linear-gradient(105deg, var(--brand-from), var(--brand-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Motion primitives referenced by the hero / reveal (spec §4A). */
@@ -61,7 +88,7 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--brand-gradient);
   border-radius: 8px;
 }
 ::-webkit-scrollbar-track {

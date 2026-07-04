@@ -5,7 +5,8 @@ import type { CommunityEntry } from "@/lib/constants";
  * Photo-first community mosaic (spec §3 Section 3): a 6-column grid on desktop,
  * single column below 900px. LugoBots is the full-width highlight (badge +
  * visible context); the rest show only title + date over the image. All photos
- * are grayscale with a bottom gradient for legibility, brightening on hover.
+ * are in original color (v3) with a bottom gradient for legibility, gaining a
+ * slight zoom + contrast/saturation lift on hover.
  */
 export function CommunityGallery({ entries }: { entries: CommunityEntry[] }) {
   return (
@@ -33,12 +34,12 @@ export function CommunityGallery({ entries }: { entries: CommunityEntry[] }) {
                   ? "(max-width: 900px) 100vw, 1040px"
                   : "(max-width: 900px) 100vw, 520px"
               }
-              className="object-cover [filter:grayscale(1)_contrast(1.04)_brightness(0.82)] transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:[filter:grayscale(1)_contrast(1.04)_brightness(1)]"
+              className="object-cover [filter:contrast(1.02)_brightness(0.9)_saturate(1.02)] transition-[filter,scale] duration-500 group-hover:scale-[1.04] group-hover:[filter:contrast(1.02)_brightness(1)_saturate(1.05)]"
             />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,0.9)_4%,rgba(10,10,10,0.15)_55%,rgba(10,10,10,0.4))]" />
 
             {entry.highlight && (
-              <span className="absolute left-3.5 top-3.5 rounded-full bg-foreground px-[11px] py-1 font-mono text-[11px] font-semibold tracking-[0.04em] text-background">
+              <span className="brand-gradient-bg absolute left-3.5 top-3.5 rounded-full px-[11px] py-1 font-mono text-[11px] font-semibold tracking-[0.04em] text-brand-ink">
                 ★ Destaque
               </span>
             )}

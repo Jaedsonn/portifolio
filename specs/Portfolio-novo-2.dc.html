@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#0a0a0a;color:#ededed;font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:#35C88A;color:#04140d}
+  a{color:inherit}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#21A9E1,#35C88A);border-radius:8px}
+  .gcard:hover .gimg{filter:contrast(1.02) brightness(1) saturate(1.05) !important;transform:scale(1.04)}
+  .avatar-ring{background:linear-gradient(135deg,#21A9E1,#35C88A) !important;color:#04140d !important;border-color:transparent !important}
+  ::-webkit-scrollbar-track{background:transparent}
+  @media (max-width:900px){
+    #sidebar{display:none !important}
+    #mtop{display:flex !important}
+    .sec{padding-left:22px !important;padding-right:22px !important}
+    .hero{padding-top:34px !important}
+    #hero-band{grid-template-columns:1fr !important;gap:16px !important}
+    #hero-band > div{min-height:300px !important}
+    .hero-name{font-size:clamp(34px,10vw,58px) !important}
+    #stack-grid{grid-template-columns:1fr !important}
+    #comm-grid{grid-template-columns:1fr !important}
+    .comm-card{grid-column:span 1 !important;aspect-ratio:16/10 !important}
+    #proj-grid{grid-template-columns:1fr !important}
+    .proj-card{grid-column:span 1 !important}
+    #contact-grid{grid-template-columns:1fr !important}
+    .comm-head{flex-direction:column !important;align-items:flex-start !important;gap:8px !important}
+    .comm-head p{text-align:left !important}
+    .ovl{left:0 !important}
+    .ovl-inner{padding-left:22px !important;padding-right:22px !important}
+  }
+  @media (max-width:520px){
+    .sec{padding-top:38px !important;padding-bottom:38px !important}
+    .hero-cta{flex-direction:column !important;align-items:stretch !important}
+    .hero-cta a{justify-content:center !important}
+  }
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;background:#0a0a0a">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside id="sidebar" style="position:sticky;top:0;align-self:flex-start;height:100vh;width:264px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(255,255,255,.08);padding:34px 26px;z-index:20">
+    <div>
+      <a href="#intro" onClick="{{ goTop }}" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+        <span class="avatar-ring" style="display:inline-flex;height:38px;width:38px;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:600;letter-spacing:.02em">JM</span>
+        <span style="font-size:13.5px;font-weight:500;line-height:1.25;color:#ededed">Jaedson Barbosa<br>Macedo</span>
+      </a>
+      <nav style="margin-top:38px">
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ nav }}" as="item" hint-placeholder-count="7">
+            <li>
+              <a href="{{ item.href }}" onClick="{{ item.go }}" style="display:block;border-radius:7px;padding:7px 10px;font-size:13.5px;color:rgba(237,237,237,.55);text-decoration:none;transition:background .18s ease,color .18s ease" style-hover="background:rgba(255,255,255,.05);color:#ededed">{{ item.label }}</a>
+            </li>
+          </sc-for>
+        </ul>
+      </nav>
+    </div>
+    <div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+          <a href="{{ s.href }}" target="_blank" rel="noreferrer" aria-label="{{ s.label }}" style="display:inline-flex;height:36px;width:36px;align-items:center;justify-content:center;border-radius:8px;color:rgba(237,237,237,.55);text-decoration:none;transition:background .18s,color .18s" style-hover="background:rgba(255,255,255,.06);color:#ededed">
+            <span style="display:inline-block;width:17px;height:17px" dangerouslySetInnerHTML="{{ s.icon }}"></span>
+          </a>
+        </sc-for>
+      </div>
+      <p style="margin:16px 0 0;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,237,237,.28)">Salvador · Bahia · BR</p>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main style="position:relative;flex:1;min-width:0">
+
+    <!-- ---------- MOBILE TOP BAR ---------- -->
+    <header id="mtop" style="display:none;position:sticky;top:0;z-index:50;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(10,10,10,.9);backdrop-filter:blur(10px)">
+      <a href="#intro" onClick="{{ goTop }}" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+        <span class="avatar-ring" style="display:inline-flex;height:34px;width:34px;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:600">JM</span>
+        <span style="font-size:14px;font-weight:500;color:#ededed">Jaedson B. Macedo</span>
+      </a>
+      <button onClick="{{ toggleMenu }}" aria-label="Menu" style="display:inline-flex;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:8px">
+        <span style="display:block;width:20px;height:1.6px;background:#ededed"></span>
+        <span style="display:block;width:20px;height:1.6px;background:#ededed"></span>
+        <span style="display:block;width:20px;height:1.6px;background:#ededed"></span>
+      </button>
+    </header>
+    <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:59px;left:0;right:0;z-index:49;background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.08);padding:12px 18px 18px">
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ nav }}" as="item" hint-placeholder-count="7">
+            <li><a href="{{ item.href }}" onClick="{{ item.go }}" style="display:block;border-radius:8px;padding:11px 12px;font-size:15px;color:rgba(237,237,237,.75);text-decoration:none" style-hover="background:rgba(255,255,255,.05);color:#ededed">{{ item.label }}</a></li>
+          </sc-for>
+        </ul>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+            <a href="{{ s.href }}" target="_blank" rel="noreferrer" aria-label="{{ s.label }}" style="display:inline-flex;height:38px;width:38px;align-items:center;justify-content:center;border-radius:9px;color:rgba(237,237,237,.6);text-decoration:none" style-hover="background:rgba(255,255,255,.06);color:#ededed">
+              <span style="display:inline-block;width:18px;height:18px" dangerouslySetInnerHTML="{{ s.icon }}"></span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+
+    <!-- ---------- HERO ---------- -->
+    <section id="intro" class="sec hero" style="max-width:1040px;margin:0 auto;padding:64px 48px 40px;scroll-margin-top:24px">
+      <div data-reveal style="display:flex;align-items:center;gap:12px;margin-bottom:26px">
+        <span style="height:6px;width:6px;border-radius:999px;background:linear-gradient(135deg,#21A9E1,#35C88A);display:inline-block;box-shadow:0 0 8px rgba(53,200,138,.6)"></span>
+        <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,237,237,.5)">Desenvolvedor Backend · Disponível para projetos</span>
+      </div>
+      <h1 data-reveal class="hero-name" style="margin:0;font-size:clamp(40px,6.4vw,74px);line-height:.98;font-weight:600;letter-spacing:-.03em">Jaedson<br><span style="background:linear-gradient(105deg,#21A9E1,#35C88A);-webkit-background-clip:text;background-clip:text;color:transparent">Barbosa Macedo</span></h1>
+      <p data-reveal style="margin:26px 0 0;max-width:540px;font-size:17px;line-height:1.55;color:rgba(237,237,237,.72)">Construo APIs e sistemas de dados onde o modelo de domínio encontra a performance — autorização, consultas e processamento em background.</p>
+      <div data-reveal class="hero-cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
+        <a href="#projects" onClick="{{ goProjects }}" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#21A9E1,#35C88A);color:#04140d;border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:600;text-decoration:none;transition:transform .18s ease,box-shadow .18s;box-shadow:0 6px 20px -8px rgba(53,200,138,.55)" style-hover="box-shadow:0 10px 26px -8px rgba(53,200,138,.7);transform:translateY(-1px)">Ver projetos →</a>
+        <a href="/cdn-cgi/l/email-protection#b9d3d8dcddcad6d7d7d4f9ded4d8d0d597dad6d4" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:500;color:#ededed;text-decoration:none;transition:background .18s,border-color .18s" style-hover="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.3)">Entrar em contato</a>
+      </div>
+
+      <!-- photo + moon band -->
+      <div data-reveal id="hero-band" style="display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:28px;align-items:stretch;margin-top:56px">
+        <div class="gcard" style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#111;min-height:440px">
+          <img id="hero-photo" class="gimg" src="show-cases/avantsoftware/foto-com-camisa-avantsoftware.jpeg" alt="Jaedson Barbosa Macedo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:contrast(1.04) brightness(.98) saturate(1.02);transition:filter .5s ease,transform .6s ease">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.78),rgba(10,10,10,0) 46%)"></div>
+          <div style="position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:flex-end">
+            <div>
+              <p style="margin:0;font-size:13px;font-weight:600;color:#ededed">Jaedson M.</p>
+              <p style="margin:2px 0 0;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(237,237,237,.55)">Backend · Data · Search</p>
+            </div>
+            <span style="font-family:'Geist Mono',monospace;font-size:10.5px;color:#35C88A">'do something epic'</span>
+          </div>
+        </div>
+        <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:radial-gradient(120% 120% at 70% 20%,#141414 0%,#0a0a0a 62%);min-height:440px;display:flex;align-items:center;justify-content:center">
+          <div id="moon-mount" style="position:absolute;inset:0;width:100%;height:100%"></div>
+          <span style="position:absolute;left:18px;bottom:16px;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,237,237,.34);z-index:2">/ arraste para girar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- EXPERIENCE ---------- -->
+    <section id="experience" class="sec" style="max-width:1040px;margin:0 auto;padding:52px 48px;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:24px">
+      <h2 data-reveal style="margin:0 0 34px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,237,237,.42)">Experiência</h2>
+      <ol style="list-style:none;margin:0;padding:0">
+        <sc-for list="{{ experiences }}" as="x" hint-placeholder-count="4">
+          <li data-reveal style="position:relative;border-left:1px solid rgba(255,255,255,.12);padding:0 0 34px 26px">
+            <span style="position:absolute;left:-5px;top:5px;height:10px;width:10px;border-radius:999px;background:linear-gradient(135deg,#21A9E1,#35C88A);box-shadow:0 0 0 4px #0a0a0a,0 0 10px rgba(53,200,138,.5)"></span>
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px">
+              <h3 style="margin:0;font-size:16px;font-weight:600">{{ x.role }}</h3>
+              <span style="font-family:'Geist Mono',monospace;font-size:12px;color:rgba(237,237,237,.45)">{{ x.period }}</span>
+            </div>
+            <p style="margin:4px 0 0;font-size:13.5px;color:rgba(237,237,237,.6)">{{ x.company }}</p>
+            <ul style="margin:12px 0 0;padding:0 0 0 16px;list-style:disc;color:rgba(237,237,237,.68)">
+              <sc-for list="{{ x.highlights }}" as="h" hint-placeholder-count="2">
+                <li style="font-size:13.5px;line-height:1.55;margin-bottom:4px">{{ h }}</li>
+              </sc-for>
+            </ul>
+            <p style="margin:12px 0 0;font-family:'Geist Mono',monospace;font-size:11.5px;color:rgba(237,237,237,.4)">{{ x.stackLine }}</p>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <!-- ---------- STACK ---------- -->
+    <section id="stack" class="sec" style="max-width:1040px;margin:0 auto;padding:52px 48px;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:24px">
+      <h2 data-reveal style="margin:0 0 30px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,237,237,.42)">Stack</h2>
+      <div id="stack-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden">
+        <sc-for list="{{ stack }}" as="g" hint-placeholder-count="4">
+          <div data-reveal style="background:#0a0a0a;padding:22px 24px">
+            <p style="margin:0 0 12px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,237,237,.4)">{{ g.domain }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="5">
+                <span style="border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:5px 11px;font-size:12.5px;color:rgba(237,237,237,.8)">{{ it }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- ---------- COMMUNITY (gallery) ---------- -->
+    <section id="community" class="sec" style="max-width:1040px;margin:0 auto;padding:52px 48px;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:24px">
+      <div data-reveal class="comm-head" style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px">
+        <h2 style="margin:0;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,237,237,.42)">Comunidade</h2>
+        <p style="margin:0;font-size:13px;color:rgba(237,237,237,.45);max-width:340px;text-align:right">Competindo, ensinando e organizando eventos de tecnologia na Bahia.</p>
+      </div>
+      <div id="comm-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px">
+        <sc-for list="{{ community }}" as="c" hint-placeholder-count="5">
+          <a data-reveal href="{{ c.link }}" style="grid-column:span {{ c.span }};position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.09);text-decoration:none;aspect-ratio:{{ c.ratio }};display:block" class="gcard comm-card">
+            <img src="{{ c.image }}" alt="{{ c.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.02) brightness(.9) saturate(1.02);transition:filter .5s ease,transform .6s ease" class="gimg">
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.9) 4%,rgba(10,10,10,.15) 55%,rgba(10,10,10,.4))"></div>
+            <sc-if value="{{ c.highlight }}" hint-placeholder-val="{{ true }}">
+              <span style="position:absolute;left:14px;top:14px;background:linear-gradient(135deg,#21A9E1,#35C88A);color:#04140d;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:600;font-family:'Geist Mono',monospace;letter-spacing:.04em">★ Destaque</span>
+            </sc-if>
+            <div style="position:absolute;left:16px;right:16px;bottom:15px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+                <h3 style="margin:0;font-size:14.5px;font-weight:600;color:#fff;line-height:1.25">{{ c.title }}</h3>
+                <span style="flex-shrink:0;font-family:'Geist Mono',monospace;font-size:11px;color:rgba(255,255,255,.6)">{{ c.date }}</span>
+              </div>
+              <sc-if value="{{ c.highlight }}" hint-placeholder-val="{{ true }}">
+                <p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:rgba(237,237,237,.72);max-width:520px">{{ c.context }}</p>
+              </sc-if>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- ---------- WRITING ---------- -->
+    <section id="writing" class="sec" style="max-width:1040px;margin:0 auto;padding:52px 48px;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:24px">
+      <div data-reveal style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px">
+        <h2 style="margin:0;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,237,237,.42)">Escrita</h2>
+        <button onClick="{{ openBlog }}" style="background:none;border:none;cursor:pointer;font-family:'Geist',sans-serif;font-size:13px;color:rgba(237,237,237,.6);display:inline-flex;align-items:center;gap:6px;transition:color .18s" style-hover="color:#ededed">Ver todos os posts →</button>
+      </div>
+      <sc-for list="{{ posts }}" as="p" hint-placeholder-count="1">
+        <button data-reveal onClick="{{ p.open }}" style="width:100%;text-align:left;background:none;border:none;border-top:1px solid rgba(255,255,255,.08);cursor:pointer;padding:22px 0;display:block;font-family:'Geist',sans-serif" class="postrow">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+            <h3 style="margin:0;font-size:17px;font-weight:600;color:#ededed">{{ p.title }}</h3>
+            <span style="flex-shrink:0;font-family:'Geist Mono',monospace;font-size:11.5px;color:rgba(237,237,237,.45)">{{ p.dateLabel }}</span>
+          </div>
+          <p style="margin:8px 0 0;font-size:13.5px;line-height:1.55;color:rgba(237,237,237,.62);max-width:640px">{{ p.description }}</p>
+        </button>
+      </sc-for>
+    </section>
+
+    <!-- ---------- PROJECTS ---------- -->
+    <section id="projects" class="sec" style="max-width:1040px;margin:0 auto;padding:52px 48px;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:24px">
+      <h2 data-reveal style="margin:0 0 28px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,237,237,.42)">Projetos</h2>
+      <div id="proj-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <sc-for list="{{ projects }}" as="pr" hint-placeholder-count="3">
+          <a data-reveal class="proj-card" href="{{ pr.github }}" target="_blank" rel="noreferrer" style="grid-column:span {{ pr.span }};display:flex;flex-direction:column;justify-content:space-between;min-height:200px;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:26px;text-decoration:none;background:rgba(255,255,255,.015);transition:background .22s ease,border-color .22s ease,transform .22s ease" style-hover="background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.24);transform:translateY(-2px)">
+            <div>
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+                <h3 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em">{{ pr.name }}</h3>
+                <span style="flex-shrink:0;display:inline-flex;width:18px;height:18px;color:rgba(237,237,237,.5)" dangerouslySetInnerHTML="{{ pr.icon }}"></span>
+              </div>
+              <p style="margin:12px 0 0;font-size:14px;line-height:1.55;color:rgba(237,237,237,.66);max-width:440px">{{ pr.description }}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">
+              <sc-for list="{{ pr.stack }}" as="t" hint-placeholder-count="3">
+                <span style="border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:4px 10px;font-family:'Geist Mono',monospace;font-size:11.5px;color:rgba(237,237,237,.6)">{{ t }}</span>
+              </sc-for>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- ---------- CONTACT ---------- -->
+    <section id="contact" class="sec" style="max-width:1040px;margin:0 auto;padding:52px 48px 40px;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:24px">
+      <h2 data-reveal style="margin:0 0 22px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,237,237,.42)">Contato</h2>
+      <div data-reveal id="contact-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+          <a href="{{ s.href }}" target="_blank" rel="noreferrer" style="display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 20px;text-decoration:none;transition:background .18s,border-color .18s" style-hover="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.24)">
+            <span style="display:flex;align-items:center;gap:12px">
+              <span style="display:inline-flex;width:17px;height:17px;color:rgba(237,237,237,.7)" dangerouslySetInnerHTML="{{ s.icon }}"></span>
+              <span style="font-size:14px;color:#ededed">{{ s.label }}</span>
+            </span>
+            <span style="font-family:'Geist Mono',monospace;font-size:12px;color:rgba(237,237,237,.42)">{{ s.handle }}</span>
+          </a>
+        </sc-for>
+      </div>
+      <p style="margin:40px 0 0;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(237,237,237,.28)">© 2026 Jaedson Barbosa Macedo — feito com café e algoritmos.</p>
+    </section>
+
+    <!-- ===================== BLOG OVERLAY ===================== -->
+    <sc-if value="{{ isBlog }}" hint-placeholder-val="{{ false }}">
+      <div class="ovl" style="position:fixed;top:0;left:264px;right:0;bottom:0;background:#0a0a0a;z-index:40;overflow-y:auto">
+        <div class="ovl-inner" style="max-width:800px;margin:0 auto;padding:56px 48px 80px">
+          <button onClick="{{ goHome }}" style="background:none;border:none;cursor:pointer;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(237,237,237,.5);display:inline-flex;align-items:center;gap:8px;padding:0;margin-bottom:38px;transition:color .18s" style-hover="color:#ededed">← Voltar</button>
+          <h1 style="margin:0;font-size:42px;font-weight:600;letter-spacing:-.02em">Blog</h1>
+          <p style="margin:16px 0 0;font-size:16px;line-height:1.55;color:rgba(237,237,237,.65);max-width:560px">Notas técnicas sobre backend, modelagem de domínio, algoritmos e recuperação de informação.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 8px">
+            <sc-for list="{{ tagChips }}" as="t" hint-placeholder-count="4">
+              <button onClick="{{ t.pick }}" style="border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.color }};border-radius:8px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:'Geist',sans-serif;transition:border-color .18s,color .18s">{{ t.label }}</button>
+            </sc-for>
+          </div>
+          <div style="margin-top:18px">
+            <sc-for list="{{ filteredPosts }}" as="p" hint-placeholder-count="1">
+              <button onClick="{{ p.open }}" style="width:100%;text-align:left;background:none;border:none;border-top:1px solid rgba(255,255,255,.08);cursor:pointer;padding:26px 0;display:block;font-family:'Geist',sans-serif" class="postrow">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
+                  <h3 style="margin:0;font-size:19px;font-weight:600;color:#ededed">{{ p.title }}</h3>
+                  <span style="flex-shrink:0;font-family:'Geist Mono',monospace;font-size:11.5px;color:rgba(237,237,237,.45)">{{ p.dateFull }} · {{ p.readingTime }}</span>
+                </div>
+                <p style="margin:9px 0 0;font-size:14px;line-height:1.55;color:rgba(237,237,237,.62);max-width:620px">{{ p.description }}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:14px">
+                  <sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="3">
+                    <span style="border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:3px 9px;font-family:'Geist Mono',monospace;font-size:11px;color:rgba(237,237,237,.55)">{{ tg }}</span>
+                  </sc-for>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===================== POST OVERLAY ===================== -->
+    <sc-if value="{{ isPost }}" hint-placeholder-val="{{ false }}">
+      <div class="ovl" style="position:fixed;top:0;left:264px;right:0;bottom:0;background:#0a0a0a;z-index:40;overflow-y:auto">
+        <article class="ovl-inner" style="max-width:720px;margin:0 auto;padding:56px 48px 96px">
+          <button onClick="{{ backToBlog }}" style="background:none;border:none;cursor:pointer;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(237,237,237,.5);display:inline-flex;align-items:center;gap:8px;padding:0;margin-bottom:36px;transition:color .18s" style-hover="color:#ededed">← Todos os posts</button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-family:'Geist Mono',monospace;font-size:12px;color:rgba(237,237,237,.45);margin-bottom:18px">
+            <span>1 de julho de 2026</span><span>·</span><span>4 min de leitura</span>
+          </div>
+          <h1 style="margin:0;font-size:clamp(30px,4vw,42px);font-weight:600;line-height:1.08;letter-spacing:-.02em">Autorização faz parte do domínio, não do controller</h1>
+          <p style="margin:20px 0 0;font-size:17px;line-height:1.6;color:rgba(237,237,237,.7)">Por que espalhar regras de permissão em <code style="font-family:'Geist Mono',monospace;font-size:.86em;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px">if</code>s pelo controller cria bugs sutis — e como mover a autorização para o modelo de domínio.</p>
+          <div style="height:1px;background:rgba(255,255,255,.1);margin:34px 0"></div>
+          <div style="font-size:15.5px;line-height:1.72;color:rgba(237,237,237,.82)">
+            <p style="margin:0 0 20px">Quando um sistema começa pequeno, a autorização quase sempre nasce como um <code style="font-family:'Geist Mono',monospace;font-size:.86em;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px">if</code> no controller: o usuário está logado? é dono do recurso? tem o papel certo? À medida que o domínio cresce, esses <code style="font-family:'Geist Mono',monospace;font-size:.86em;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px">if</code>s se multiplicam, se contradizem e passam a viver longe das regras de negócio que deveriam proteger.</p>
+            <p style="margin:0 0 20px">Este post é sobre um princípio simples: <strong style="color:#ededed;font-weight:600">quem pode fazer o quê é uma regra de domínio</strong>, e regras de domínio pertencem ao modelo — não à borda HTTP.</p>
+            <h2 style="margin:38px 0 16px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:#ededed">O problema do <code style="font-family:'Geist Mono',monospace;font-size:.8em;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px">if</code> espalhado</h2>
+            <p style="margin:0 0 20px">A regra "dono ou admin" precisa ser repetida em <em>cada</em> endpoint que mexe no projeto: editar, excluir, convidar membros. Uma hora alguém esquece um dos lugares, e você tem uma falha de autorização silenciosa.</p>
+            <pre style="overflow-x:auto;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#111;padding:18px 20px;font-family:'Geist Mono',monospace;font-size:13px;line-height:1.6;color:rgba(237,237,237,.85);margin:0 0 24px"><span style="color:#7fb4ff">if</span> (project.ownerId !== req.user.id && req.user.role !== <span style="color:#9ece6a">"admin"</span>) {
+  <span style="color:#7fb4ff">return</span> res.status(<span style="color:#ff9e64">403</span>).end();
+}</pre>
+            <h2 style="margin:38px 0 16px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:#ededed">Movendo a decisão para o domínio</h2>
+            <p style="margin:0 0 20px">A pergunta "este usuário pode arquivar este projeto?" só depende de dois objetos do domínio: o <strong style="color:#ededed;font-weight:600">usuário</strong> e o <strong style="color:#ededed;font-weight:600">projeto</strong>. Ela não precisa saber nada sobre HTTP. Então ela pertence ao domínio:</p>
+            <pre style="overflow-x:auto;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#111;padding:18px 20px;font-family:'Geist Mono',monospace;font-size:13px;line-height:1.6;color:rgba(237,237,237,.85);margin:0 0 24px"><span style="color:#7fb4ff">class</span> <span style="color:#7dcfff">Project</span> {
+  <span style="color:#7dcfff">canBeArchivedBy</span>(user) {
+    <span style="color:#7fb4ff">return</span> <span style="color:#7fb4ff">this</span>.ownerId === user.id || user.isAdmin();
+  }
+  <span style="color:#7dcfff">archive</span>(user) {
+    <span style="color:#7fb4ff">if</span> (!<span style="color:#7fb4ff">this</span>.canBeArchivedBy(user))
+      <span style="color:#7fb4ff">throw</span> <span style="color:#7fb4ff">new</span> ForbiddenError(<span style="color:#9ece6a">"Sem permissão."</span>);
+    <span style="color:#7fb4ff">this</span>.archivedAt = <span style="color:#7fb4ff">new</span> Date();
+  }
+}</pre>
+            <blockquote style="margin:0 0 24px;border-left:2px solid rgba(255,255,255,.3);padding:4px 0 4px 20px;color:rgba(237,237,237,.62);font-style:italic">A borda HTTP não decide <em>se</em> algo pode acontecer. Ela só pergunta ao domínio e converte a resposta em um status code.</blockquote>
+            <h2 style="margin:38px 0 16px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:#ededed">Onde parar</h2>
+            <p style="margin:0 0 20px">Regras transversais — "a conta está suspensa?", "o token expirou?" — são melhores como middleware. A distinção que uso:</p>
+            <div style="border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin:0 0 24px">
+              <div style="display:grid;grid-template-columns:1fr 1fr">
+                <div style="padding:11px 16px;font-family:'Geist Mono',monospace;font-size:12px;color:rgba(237,237,237,.5);background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.08)">Tipo de regra</div>
+                <div style="padding:11px 16px;font-family:'Geist Mono',monospace;font-size:12px;color:rgba(237,237,237,.5);background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.08)">Onde vive</div>
+                <div style="padding:11px 16px;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.06)">Depende de quem é o usuário</div>
+                <div style="padding:11px 16px;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.06)">Middleware</div>
+                <div style="padding:11px 16px;font-size:13.5px">Depende do estado de uma entidade</div>
+                <div style="padding:11px 16px;font-size:13.5px">Modelo de domínio</div>
+              </div>
+            </div>
+            <p style="margin:0">A regra prática: se responder à pergunta exige carregar uma entidade e olhar seus campos, a decisão mora junto dessa entidade.</p>
+          </div>
+        </article>
+      </div>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;showMoon&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;moonScale&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.7,&quot;max&quot;:1.25,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;}}">
+class Component extends DCLogic {
+  state = { view: "home", slug: null, filter: null, mobileOpen: false };
+
+  // ---- data ----
+  get _experiences() {
+    return [
+      { role: "Estagiário Full Stack", company: "Avantsoft", period: "2024 — 2025",
+        highlights: ["Desenvolvimento de features backend e frontend em produtos para clientes.","Integração de APIs, processamento assíncrono e manutenção de sistemas em produção."],
+        stackLine: "NestJS · TypeScript · Node.js · PostgreSQL" },
+      { role: "Instrutor de Algoritmos", company: "Tomorrow / IC UFBA", period: "2024",
+        highlights: ["Ministrei aulas de algoritmos e resolução de problemas para estudantes.","Elaboração de material didático e acompanhamento de exercícios práticos."],
+        stackLine: "C++ · Python" },
+      { role: "Membro Fundador · Coord. de Ciência de Dados", company: "LIAO — Liga de IA & Otimização (UFBA)", period: "2024",
+        highlights: ["Cofundei a primeira liga de IA e otimização da UFBA.","Coordenação da frente de ciência de dados: projetos, estudos e o evento BAIA."],
+        stackLine: "Python · scikit-learn · pandas" },
+      { role: "Desenvolvedor Backend & Instrutor", company: "Tomorrow / IC UFBA", period: "2023 — 2024",
+        highlights: ["Desenvolvimento backend em projetos do programa e mentoria a novos membros.","Instrução de fundamentos de desenvolvimento web e boas práticas."],
+        stackLine: "Node.js · Express · TypeScript" },
+      { role: "Trainee → Gerente de Projetos", company: "InfoJr UFBA", period: "2022 — 2023",
+        highlights: ["Ingressei como trainee e evoluí para gerência de projetos na empresa júnior.","Gestão de escopo, prazos e entregas junto a clientes reais."],
+        stackLine: "" },
+    ];
+  }
+  get _stack() {
+    return [
+      { domain: "Backend", items: ["Rails","NestJS","Express","Node.js","Sidekiq","Redis"] },
+      { domain: "Linguagens", items: ["TypeScript","Ruby","Python","C++","SQL"] },
+      { domain: "Dados", items: ["PostgreSQL","scikit-learn","pandas"] },
+      { domain: "Infra", items: ["Docker","AWS","GCP","GitHub Actions"] },
+    ];
+  }
+  get _community() {
+    return [
+      { title: "LugoBots — 2º Lugar, Campeonato Nacional", context: "Competição nacional de futebol de robôs entre 7 universidades. Projetei algoritmos e estratégias de IA para controlar os bots.", date: "2025", image: "public/images/community/lugobots.jpeg", highlight: true, span: 6, ratio: "16/9" },
+      { title: "Hackathon+ TJBA", context: "", date: "Out 2025", image: "public/images/community/hackathon-tjba.jpeg", highlight: false, span: 3, ratio: "4/3" },
+      { title: "SEMCOMP", context: "", date: "2025", image: "public/images/community/semcomp.jpeg", highlight: false, span: 3, ratio: "4/3" },
+      { title: "BAIA", context: "", date: "2024", image: "public/images/community/baia.jpeg", highlight: false, span: 3, ratio: "4/3" },
+      { title: "Tomorrow UFBA", context: "", date: "2024", image: "public/images/community/grupro.jpeg", highlight: false, span: 3, ratio: "4/3" },
+    ];
+  }
+  get _projects() {
+    return [
+      { name: "Payment Records API", description: "API para registro e consulta de pagamentos, com foco em modelagem de domínio e autorização — a regra vive na entidade, não no controller.", stack: ["NestJS","TypeScript","PostgreSQL"], github: "https://github.com/Jaedsonn/payment_records", span: 2 },
+      { name: "Lapadarie", description: "Projeto web com backend em Node.js e integração de dados.", stack: ["Node.js","TypeScript"], github: "https://github.com/Jaedsonn/lapadarie-back", span: 1 },
+      { name: "Problem Solving", description: "Soluções de programação competitiva — algoritmos e estruturas de dados.", stack: ["C++","Python"], github: "https://github.com/Jaedsonn/ProblemSolving", span: 1 },
+    ];
+  }
+  get _posts() {
+    return [
+      { slug: "autorizacao-faz-parte-do-dominio",
+        title: "Autorização faz parte do domínio, não do controller",
+        description: "Por que espalhar regras de permissão em ifs pelo controller cria bugs sutis — e como mover a autorização para o modelo de domínio.",
+        dateLabel: "1 jul 2026", dateFull: "1 de julho de 2026", readingTime: "4 min de leitura",
+        tags: ["backend","domínio","autorização","arquitetura"] },
+    ];
+  }
+  _icons() {
+    return {
+      github: { __html: '<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.5 11.5 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>' },
+      linkedin: { __html: '<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>' },
+      mail: { __html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="100%" height="100%"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6l9 6 9-6"/></svg>' },
+    };
+  }
+  get _socials() {
+    const i = this._icons();
+    return [
+      { label: "GitHub", handle: "@Jaedsonn", href: "https://github.com/Jaedsonn", icon: i.github },
+      { label: "LinkedIn", handle: "jaedson-macedo", href: "https://www.linkedin.com/in/jaedson-macedo", icon: i.linkedin },
+      { label: "Email", handle: "jaedsonnm@gmail.com", href: "mailto:jaedsonnm@gmail.com", icon: i.mail },
+    ];
+  }
+
+  // ---- navigation ----
+  _scrollTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 12;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+  navTo(id, e) {
+    if (e) e.preventDefault();
+    this._closeMenu();
+    if (this.state.view !== "home") {
+      this.setState({ view: "home" }, () => requestAnimationFrame(() => requestAnimationFrame(() => this._scrollTo(id))));
+    } else {
+      this._scrollTo(id);
+    }
+  }
+  goTop(e){ if(e) e.preventDefault(); this._closeMenu(); if(this.state.view!=="home"){this.setState({view:"home"});} window.scrollTo({top:0,behavior:"smooth"}); }
+  openBlog(){ this._closeMenu(); this.setState({ view: "blog", filter: null }); window.scrollTo(0,0); }
+  goHome(){ this.setState({ view: "home" }); }
+  openPost(slug){ this.setState({ view: "post", slug }); window.scrollTo(0,0); }
+  backToBlog(){ this.setState({ view: "blog" }); window.scrollTo(0,0); }
+  setFilter(tag){ this.setState({ filter: tag }); }
+  toggleMenu(){ this.setState((s) => ({ mobileOpen: !s.mobileOpen })); }
+  _closeMenu(){ if (this.state.mobileOpen) this.setState({ mobileOpen: false }); }
+
+  componentDidMount() {
+    this._initReveal();
+    this._initMoon();
+  }
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.view !== this.state.view && this.state.view === "home") {
+      requestAnimationFrame(() => { this._initReveal(); this._resizeMoon(); });
+    }
+  }
+
+  _initReveal() {
+    const els = document.querySelectorAll("[data-reveal]");
+    els.forEach((el, i) => {
+      if (el.__revealed) return;
+      el.style.opacity = "0";
+      el.style.transform = "translateY(20px)";
+      el.style.transition = "opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)";
+      el.style.transitionDelay = (Math.min(i, 6) * 55) + "ms";
+    });
+    if (this._io) this._io.disconnect();
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.__revealed = true;
+          en.target.style.opacity = "1";
+          en.target.style.transform = "none";
+          this._io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => { if (!el.__revealed) this._io.observe(el); });
+  }
+
+  _resizeMoon() {
+    if (!this._renderer || !this._camera) return;
+    const m = document.getElementById("moon-mount");
+    if (!m) return;
+    const w = m.clientWidth, h = m.clientHeight;
+    if (w === 0 || h === 0) return;
+    this._renderer.setSize(w, h, false);
+    this._camera.aspect = w / h;
+    this._camera.updateProjectionMatrix();
+  }
+
+  // Saturn body: latitudinal grayscale bands + faint turbulence + one storm oval.
+  _makeMoonTexture() {
+    const c = document.createElement("canvas");
+    c.width = 1024; c.height = 512;
+    const g = c.getContext("2d");
+    for (let y = 0; y < 512; y++) {
+      const t = y / 512;
+      let v = 158
+        + Math.sin(t * Math.PI * 16) * 24
+        + Math.sin(t * Math.PI * 41 + 1.3) * 13
+        + Math.sin(t * Math.PI * 6.5 + 0.4) * 12;
+      v -= Math.pow(Math.abs(t - 0.5) * 2, 2.2) * 46; // darker toward poles
+      v = Math.max(40, Math.min(232, v));
+      g.fillStyle = "rgb(" + v + "," + v + "," + v + ")";
+      g.fillRect(0, y, 1024, 1);
+    }
+    // subtle horizontal turbulence
+    for (let i = 0; i < 5200; i++) {
+      const x = Math.random() * 1024, y = Math.random() * 512;
+      const w = 6 + Math.random() * 26, h = 0.6 + Math.random() * 1.4;
+      const v = 150 + (Math.random() * 60 - 30);
+      g.fillStyle = "rgba(" + v + "," + v + "," + v + ",0.18)";
+      g.fillRect(x, y, w, h);
+    }
+    // one storm oval (great white spot)
+    const sx = 300, sy = 300, rw = 62, rh = 26;
+    const grd = g.createRadialGradient(sx, sy, 0, sx, sy, rw);
+    grd.addColorStop(0, "rgba(228,228,228,0.65)");
+    grd.addColorStop(0.7, "rgba(190,190,190,0.25)");
+    grd.addColorStop(1, "rgba(190,190,190,0)");
+    g.save(); g.translate(sx, sy); g.scale(1, rh / rw); g.translate(-sx, -sy);
+    g.fillStyle = grd; g.beginPath(); g.arc(sx, sy, rw, 0, 6.28); g.fill(); g.restore();
+    return c;
+  }
+
+  // Ring plane texture: u across width maps to radius (bands + Cassini gaps).
+  _makeRingTexture() {
+    const c = document.createElement("canvas");
+    c.width = 1024; c.height = 4;
+    const g = c.getContext("2d");
+    for (let x = 0; x < 1024; x++) {
+      const t = x / 1024; // 0 inner .. 1 outer
+      let v = 150 + Math.sin(t * 90) * 34 + Math.sin(t * 210 + 1) * 16 + (Math.random() * 16 - 8);
+      let a = 0.5 + 0.42 * Math.sin(t * 60 + 0.5) + 0.1 * Math.sin(t * 160);
+      if (t < 0.04 || t > 0.99) a = 0;            // clean edges
+      if (t > 0.44 && t < 0.5) a *= 0.08;          // Cassini division
+      if (t > 0.7 && t < 0.735) a *= 0.35;         // Encke-ish gap
+      if (t < 0.14) a *= 0.4;                      // faint inner ring
+      a = Math.max(0, Math.min(0.96, a));
+      v = Math.max(60, Math.min(235, v));
+      g.fillStyle = "rgba(" + v + "," + v + "," + v + "," + a + ")";
+      g.fillRect(x, 0, 1, 4);
+    }
+    return c;
+  }
+
+  _initMoon() {
+    if (this._moonStarted) return;
+    const THREE = window.THREE;
+    const m = document.getElementById("moon-mount");
+    if (!THREE || !m || m.clientWidth === 0) {
+      this._moonRetry = (this._moonRetry || 0) + 1;
+      if (this._moonRetry < 120) setTimeout(() => this._initMoon(), 120);
+      return;
+    }
+    if (this.props && this.props.showMoon === false) return;
+    this._moonStarted = true;
+    const w = m.clientWidth, h = m.clientHeight;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
+    camera.position.z = 5.4;
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(w, h, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    m.appendChild(renderer.domElement);
+    renderer.domElement.style.cssText = "width:100%;height:100%;display:block;cursor:grab";
+    this._renderer = renderer; this._camera = camera;
+
+    const scale = (this.props && this.props.moonScale) || 1;
+    const R = 0.92 * scale;
+    const tex = new THREE.CanvasTexture(this._makeMoonTexture());
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const geo = new THREE.SphereGeometry(R, 96, 96);
+    const mat = new THREE.MeshStandardMaterial({ map: tex, color: new THREE.Color(0x2f8fd0), bumpMap: tex, bumpScale: 0.012, roughness: 1, metalness: 0 });
+    const moon = new THREE.Mesh(geo, mat);
+    scene.add(moon);
+
+    // rings
+    const ringTex = new THREE.CanvasTexture(this._makeRingTexture());
+    ringTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const inner = R * 1.35, outer = R * 2.3;
+    const ringGeo = new THREE.RingGeometry(inner, outer, 180, 2);
+    const rpos = ringGeo.attributes.position, ruv = ringGeo.attributes.uv, rv = new THREE.Vector3();
+    for (let i = 0; i < rpos.count; i++) {
+      rv.fromBufferAttribute(rpos, i);
+      ruv.setXY(i, (rv.length() - inner) / (outer - inner), 0.5);
+    }
+    const ringMat = new THREE.MeshBasicMaterial({ map: ringTex, color: new THREE.Color(0x3ecf92), transparent: true, side: THREE.DoubleSide, depthWrite: false, opacity: 0.95 });
+    const rings = new THREE.Mesh(ringGeo, ringMat);
+    rings.rotation.x = -Math.PI / 2;
+
+    const group = new THREE.Group();
+    group.add(moon); group.add(rings);
+    group.rotation.z = 0.22;   // axial tilt
+    group.rotation.x = -0.52;  // open rings toward viewer
+    scene.add(group);
+    this._group = group;
+
+    const key = new THREE.DirectionalLight(0xffffff, 2.9);
+    key.position.set(-2.2, 1.0, 1.7); scene.add(key);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.17));
+    const rim = new THREE.DirectionalLight(0x35c88a, 0.4);
+    rim.position.set(2.2, -0.6, -1.2); scene.add(rim);
+
+    // drag to rotate
+    let dragging = false, px = 0, py = 0, velX = 0.0016, velY = 0;
+    const dom = renderer.domElement;
+    const down = (x, y) => { dragging = true; px = x; py = y; dom.style.cursor = "grabbing"; };
+    const move = (x, y) => { if (!dragging) return; const dx = x - px, dy = y - py; moon.rotation.y += dx * 0.006; group.rotation.x = Math.max(-1.35, Math.min(-0.02, group.rotation.x + dy * 0.005)); px = x; py = y; };
+    const up = () => { dragging = false; dom.style.cursor = "grab"; };
+    dom.addEventListener("mousedown", (e) => down(e.clientX, e.clientY));
+    window.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+    window.addEventListener("mouseup", up);
+    dom.addEventListener("touchstart", (e) => down(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    window.addEventListener("touchmove", (e) => { if (dragging && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    window.addEventListener("touchend", up);
+
+    const animate = () => {
+      this._raf = requestAnimationFrame(animate);
+      if (!dragging) { moon.rotation.y += 0.0016; moon.rotation.x += (0 - moon.rotation.x) * 0.01; }
+      renderer.render(scene, camera);
+    };
+    animate();
+    this._onResize = () => this._resizeMoon();
+    window.addEventListener("resize", this._onResize);
+  }
+
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._io) this._io.disconnect();
+    if (this._onResize) window.removeEventListener("resize", this._onResize);
+    if (this._renderer) this._renderer.dispose();
+  }
+
+  renderVals() {
+    const nav = [
+      ["Início", "#intro", "intro"], ["Experiência", "#experience", "experience"],
+      ["Stack", "#stack", "stack"], ["Comunidade", "#community", "community"],
+      ["Escrita", "#writing", "writing"], ["Projetos", "#projects", "projects"],
+      ["Contato", "#contact", "contact"],
+    ].map(([label, href, id]) => ({ label, href, go: (e) => this.navTo(id, e) }));
+
+    const socials = this._socials;
+    const posts = this._posts.map((p) => ({ ...p, open: () => this.openPost(p.slug) }));
+    const projects = this._projects.map((p) => ({ ...p, icon: this._icons().github }));
+
+    const allTags = ["Todos"].concat(Array.from(new Set(this._posts.flatMap((p) => p.tags))).sort());
+    const tagChips = allTags.map((t) => {
+      const active = (t === "Todos" && !this.state.filter) || t === this.state.filter;
+      return {
+        label: t, pick: () => this.setFilter(t === "Todos" ? null : t),
+        border: active ? "rgba(255,255,255,.35)" : "rgba(255,255,255,.12)",
+        bg: active ? "rgba(255,255,255,.06)" : "transparent",
+        color: active ? "#ededed" : "rgba(237,237,237,.6)",
+      };
+    });
+    const filteredPosts = posts.filter((p) => !this.state.filter || p.tags.includes(this.state.filter));
+
+    return {
+      nav, socials, projects,
+      experiences: this._experiences, stack: this._stack, community: this._community,
+      posts, filteredPosts, tagChips,
+      isBlog: this.state.view === "blog", isPost: this.state.view === "post",
+      mobileOpen: this.state.mobileOpen, toggleMenu: () => this.toggleMenu(),
+      goTop: (e) => this.goTop(e), goProjects: (e) => this.navTo("projects", e),
+      openBlog: () => this.openBlog(), goHome: () => this.goHome(), backToBlog: () => this.backToBlog(),
+    };
+  }
+}
+</script>
+</body>
+</html>

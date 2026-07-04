@@ -25,7 +25,7 @@ const SOCIAL_ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
 };
 
 function SocialRow({ size = "sm" }: { size?: "sm" | "md" }) {
-  const box = size === "md" ? "h-9 w-9 rounded-lg" : "h-9 w-9 rounded-md";
+  const box = size === "md" ? "h-[38px] w-[38px] rounded-lg" : "h-9 w-9 rounded-md";
   const icon = size === "md" ? "h-[18px] w-[18px]" : "h-[17px] w-[17px]";
   return (
     <div className="flex items-center gap-1">
@@ -51,7 +51,7 @@ function SocialRow({ size = "sm" }: { size?: "sm" | "md" }) {
 function Initials({ size = 38 }: { size?: number }) {
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.08] text-[13px] font-semibold tracking-[0.02em]"
+      className="brand-gradient-bg inline-flex shrink-0 items-center justify-center rounded-full border border-transparent text-[13px] font-semibold tracking-[0.02em] text-brand-ink"
       style={{ height: size, width: size }}
     >
       JM
@@ -109,9 +109,14 @@ export function Sidebar() {
 export function MobileNav() {
   const [open, setOpen] = useState(false);
 
+  // NOTE: header and panel are returned as siblings of <main>'s content — NOT
+  // wrapped in a short div. `position: sticky` only sticks within its parent's
+  // box, so a short wrapper (the panel is `fixed`/out-of-flow, adds no height)
+  // would let the header scroll away after ~59px, leaving a gap above the fixed
+  // panel. Anchoring the sticky header directly in the tall <main> fixes it.
   return (
-    <div className="nav:hidden">
-      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-foreground/[0.08] bg-background/90 px-[18px] py-3 backdrop-blur-md">
+    <>
+      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-foreground/[0.08] bg-background/90 px-[18px] py-3 backdrop-blur-md nav:hidden">
         <Link href="/#intro" className="flex items-center gap-2.5">
           <Initials size={34} />
           <span className="text-sm font-medium">Jaedson B. Macedo</span>
@@ -130,7 +135,7 @@ export function MobileNav() {
       </header>
 
       {open && (
-        <div className="fixed inset-x-0 top-[59px] z-40 border-b border-foreground/[0.08] bg-background px-[18px] pb-[18px] pt-3">
+        <div className="fixed inset-x-0 top-[59px] z-40 border-b border-foreground/[0.08] bg-background px-[18px] pb-[18px] pt-3 nav:hidden">
           <ul className="flex flex-col gap-0.5">
             {NAV.map((item) => (
               <li key={item.href}>
@@ -149,6 +154,6 @@ export function MobileNav() {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

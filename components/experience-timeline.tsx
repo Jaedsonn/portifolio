@@ -14,7 +14,7 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
           data-reveal
           className="relative border-l border-foreground/[0.12] pb-[34px] pl-[26px] last:pb-0"
         >
-          <span className="absolute -left-[5px] top-[5px] h-2.5 w-2.5 rounded-full bg-foreground shadow-[0_0_0_4px_#0a0a0a]" />
+          <span className="brand-gradient-bg absolute -left-[5px] top-[5px] h-2.5 w-2.5 rounded-full shadow-[0_0_0_4px_#0a0a0a,0_0_10px_rgba(53,200,138,0.5)]" />
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h3 className="m-0 text-base font-semibold">{item.role}</h3>
             <span className="font-mono text-xs text-foreground/45">

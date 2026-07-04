@@ -109,11 +109,11 @@ export const EXPERIENCES: Experience[] = [
     stack: ["NestJS", "TypeScript", "Node.js", "PostgreSQL"],
   },
   {
-    role: "Instrutor de Algoritmos",
-    company: "Tomorrow / IC UFBA",
+    role: "Instrutor de Programação",
+    company: "Tomorrow / IC UFBA / GRUPRO",
     period: "2024",
     highlights: [
-      "Ministrei aulas de algoritmos e resolução de problemas para estudantes.",
+      "Ministrei aulas de programação e resolução de problemas para estudantes.",
       "Elaboração de material didático e acompanhamento de exercícios práticos.",
     ],
     stack: ["C++", "Python"],
