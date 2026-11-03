@@ -1,30 +1,25 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Sidebar, MobileNav } from "@/components/sidebar";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
+import { SiteHeader } from "@/components/site-header";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const TITLE = "Jaedson Barbosa Macedo — Desenvolvedor Backend";
+const TITLE = "Jaedson Barbosa Macedo, desenvolvedor backend";
 const DESCRIPTION =
-  "Desenvolvedor backend com foco em modelagem de domínio, autorização e performance de dados.";
+  "Desenvolvedor backend com foco em modelagem de domínio, autorização granular e sistemas de dados.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s — Jaedson Barbosa Macedo",
+    template: "%s, Jaedson Barbosa Macedo",
   },
   description: DESCRIPTION,
   alternates: { canonical: "/" },
@@ -45,24 +40,32 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#141618" },
+  ],
+};
+
+/** Applies a saved theme before first paint, so there's no flash. */
+const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full">
-        <div className="flex min-h-screen bg-background">
-          <Sidebar />
-          <main className="relative min-w-0 flex-1">
-            <MobileNav />
-            {children}
-          </main>
-        </div>
+    <html lang="pt-BR" className={schibsted.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
+        <SiteHeader />
+        {children}
       </body>
     </html>
   );

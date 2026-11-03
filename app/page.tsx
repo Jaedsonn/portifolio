@@ -1,155 +1,188 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
 import {
   COMMUNITY,
+  COMMUNITY_FEATURE,
+  CONTACT_LEDE,
   EXPERIENCES,
+  EXPERIENCE_LEDE,
+  IDENTITY,
   PROJECTS,
   SOCIALS,
-  STACK,
+  STACK_ALSO,
+  STACK_LEDE,
+  STACK_NOTE,
+  STACK_TECHS,
+  STACK_WORKS,
 } from "@/lib/constants";
 import { getLatestPosts } from "@/lib/blog";
-import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
-import { Hero } from "@/components/hero";
-import { ExperienceTimeline } from "@/components/experience-timeline";
-import { CommunityGallery } from "@/components/community-gallery";
-import { ProjectCard } from "@/components/project-card";
-import { BlogCard } from "@/components/blog-card";
-import { ScrollReveal } from "@/components/reveal";
-
-const SECTION =
-  "mx-auto max-w-[1040px] scroll-mt-6 border-t border-foreground/[0.08] px-[22px] py-[38px] nav:px-12 nav:py-[52px]";
-const EYEBROW =
-  "m-0 font-mono text-xs font-medium uppercase tracking-[0.2em] text-foreground/[0.42]";
-
-const SOCIAL_ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
-  GitHub: GithubIcon,
-  LinkedIn: LinkedinIcon,
-  Email: Mail,
-};
+import { formatMonthYear } from "@/lib/format";
+import { SalvadorClock } from "@/components/salvador-clock";
+import { StackMap } from "@/components/stack-map";
+import { SiteFooter } from "@/components/site-footer";
 
 export default function Home() {
   const latestPosts = getLatestPosts(3);
 
   return (
-    <>
-      <Hero />
-
-      {/* Experience (spec §3 Section 1) */}
-      <section id="experience" className={SECTION}>
-        <h2 data-reveal className={`${EYEBROW} mb-[34px]`}>
-          Experiência
-        </h2>
-        <ExperienceTimeline items={EXPERIENCES} />
-      </section>
-
-      {/* Stack (spec §3 Section 2) — grouped chips, not a logo grid */}
-      <section id="stack" className={SECTION}>
-        <h2 data-reveal className={`${EYEBROW} mb-[30px]`}>
-          Stack
-        </h2>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-foreground/[0.08] bg-foreground/[0.08] nav:grid-cols-2">
-          {STACK.map((group) => (
-            <div key={group.domain} data-reveal className="bg-background px-6 py-[22px]">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground/40">
-                {group.domain}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-[7px] border border-foreground/[0.12] px-[11px] py-[5px] text-[12.5px] text-foreground/80"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+    <main className="wrap">
+      <section className="hero" id="inicio">
+        <h1 className="name" aria-label={IDENTITY.name}>
+          <span>
+            <i>{IDENTITY.firstName}</i>
+          </span>
+          <span>
+            <i>{IDENTITY.lastName}</i>
+          </span>
+        </h1>
+        <div className="hero-foot">
+          <p className="statement">{IDENTITY.statement}</p>
+          <div className="meta">
+            <span className="status">
+              <span className="dot" aria-hidden="true" />
+              {IDENTITY.status}
+            </span>
+            <span>
+              {IDENTITY.city}, <SalvadorClock />
+            </span>
+            <span>{IDENTITY.education}</span>
+          </div>
+          <div className="actions">
+            <a href="#projetos">Ver projetos</a>
+            <a href={`mailto:${IDENTITY.email}`}>Enviar email</a>
+          </div>
         </div>
       </section>
 
-      {/* Community (spec §3 Section 3) — photo-first mosaic */}
-      <section id="community" className={SECTION}>
-        <div
-          data-reveal
-          className="mb-7 flex flex-col items-start justify-between gap-2 nav:flex-row nav:items-baseline"
-        >
-          <h2 className={EYEBROW}>Comunidade</h2>
-          <p className="m-0 max-w-[340px] text-[13px] text-foreground/45 nav:text-right">
-            Competindo, ensinando e organizando eventos de tecnologia na Bahia.
+      <section className="sect" id="trabalho">
+        <h2>Trabalho</h2>
+        <div>
+          <p className="lede">{EXPERIENCE_LEDE}</p>
+          <ol className="xp" reversed>
+            {EXPERIENCES.map((xp) => (
+              <li key={`${xp.org}-${xp.role}`}>
+                <span className="when">{xp.period}</span>
+                <div>
+                  <h3>{xp.role}</h3>
+                  <span className="org">{xp.org}</span>
+                  <p>{xp.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="sect" id="stack">
+        <h2>Stack</h2>
+        <div>
+          <p className="lede">{STACK_LEDE}</p>
+          <StackMap techs={STACK_TECHS} works={STACK_WORKS} />
+          <p className="map-note">{STACK_NOTE}</p>
+          <p className="also">
+            Também no dia a dia: <span>{STACK_ALSO}</span>.
           </p>
         </div>
-        <CommunityGallery entries={COMMUNITY} />
       </section>
 
-      {/* Writing (spec §3 Section 4) — latest posts + link to /blog */}
-      <section id="writing" className={SECTION}>
-        <div data-reveal className="mb-[22px] flex items-baseline justify-between gap-4">
-          <h2 className={EYEBROW}>Escrita</h2>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-[13px] text-foreground/60 transition-colors hover:text-foreground"
-          >
-            Ver todos os posts →
-          </Link>
+      <section className="sect" id="comunidade">
+        <h2>Comunidade</h2>
+        <div>
+          <div className="feature">
+            <p className="big">{COMMUNITY_FEATURE.figure}</p>
+            <h3>{COMMUNITY_FEATURE.title}</h3>
+            <p>{COMMUNITY_FEATURE.text}</p>
+          </div>
+          <ul className="rows">
+            {COMMUNITY.map((entry) => (
+              <li key={entry.title}>
+                <div className="row">
+                  <div>
+                    <h3>{entry.title}</h3>
+                    {entry.note && <p>{entry.note}</p>}
+                  </div>
+                  <span className="side">{entry.date}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-        {latestPosts.length === 0 ? (
-          <p className="text-sm text-foreground/60">
-            Os primeiros posts do blog chegam em breve.
+      </section>
+
+      <section className="sect" id="escrita">
+        <h2>Escrita</h2>
+        <div>
+          {latestPosts.length === 0 ? (
+            <p className="also">Os primeiros textos chegam em breve.</p>
+          ) : (
+            <ul className="rows">
+              {latestPosts.map((post) => (
+                <li key={post.slug}>
+                  <Link className="row" href={`/blog/${post.slug}`}>
+                    <div>
+                      <h3>
+                        {post.title} <span className="arrow" aria-hidden="true">↗</span>
+                      </h3>
+                      <p>{post.description}</p>
+                    </div>
+                    <time className="side" dateTime={post.date}>
+                      {formatMonthYear(post.date)}
+                    </time>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="also">
+            <Link href="/blog">Todos os textos</Link>
           </p>
-        ) : (
-          latestPosts.map((post) => (
-            <BlogCard key={post.slug} post={post} showTags={false} reveal />
-          ))
-        )}
-      </section>
-
-      {/* Projects (spec §3 Section 5) — larger cards */}
-      <section id="projects" className={SECTION}>
-        <h2 data-reveal className={`${EYEBROW} mb-7`}>
-          Projetos
-        </h2>
-        <div className="grid grid-cols-1 gap-4 nav:grid-cols-2">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.name} project={project} />
-          ))}
         </div>
       </section>
 
-      {/* Contact (spec §3 Section 6) — no form */}
-      <section id="contact" className={SECTION}>
-        <h2 data-reveal className={`${EYEBROW} mb-[22px]`}>
-          Contato
-        </h2>
-        <div data-reveal className="grid grid-cols-1 gap-3.5 nav:grid-cols-2">
-          {SOCIALS.map((social) => {
-            const Icon = SOCIAL_ICONS[social.label] ?? Mail;
-            return (
-              <a
-                key={social.label}
-                href={social.href}
-                target={social.href.startsWith("http") ? "_blank" : undefined}
-                rel="noreferrer"
-                className="flex items-center justify-between rounded-xl border border-foreground/10 px-5 py-4 no-underline transition-colors hover:border-foreground/[0.24] hover:bg-foreground/[0.04]"
-              >
-                <span className="flex items-center gap-3">
-                  <Icon className="h-[17px] w-[17px] text-foreground/70" />
-                  <span className="text-sm text-foreground">{social.label}</span>
-                </span>
-                <span className="font-mono text-xs text-foreground/[0.42]">
-                  {social.handle}
-                </span>
-              </a>
-            );
-          })}
+      <section className="sect" id="projetos">
+        <h2>Projetos</h2>
+        <div>
+          <ul className="rows">
+            {PROJECTS.map((project) => (
+              <li key={project.name}>
+                <a className="row" href={project.href} target="_blank" rel="noreferrer">
+                  <div>
+                    <h3>
+                      {project.name} <span className="arrow" aria-hidden="true">↗</span>
+                    </h3>
+                    <p>{project.description}</p>
+                  </div>
+                  <span className="side">{project.stack}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="mt-10 font-mono text-[11px] tracking-[0.06em] text-foreground/30">
-          © 2026 Jaedson Barbosa Macedo
-        </p>
       </section>
 
-      <ScrollReveal />
-    </>
+      <section className="sect contact" id="contato">
+        <h2>Contato</h2>
+        <div>
+          <p className="lede">{CONTACT_LEDE}</p>
+          <a className="mail" href={`mailto:${IDENTITY.email}`}>
+            {IDENTITY.email}
+          </a>
+          <div className="links">
+            {SOCIALS.map((social) =>
+              social.href.startsWith("/") ? (
+                <Link key={social.label} href={social.href}>
+                  {social.label}
+                </Link>
+              ) : (
+                <a key={social.label} href={social.href} target="_blank" rel="noreferrer">
+                  {social.label}
+                </a>
+              ),
+            )}
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
+    </main>
   );
 }

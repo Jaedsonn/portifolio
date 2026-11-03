@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -10,8 +9,10 @@ import remarkGfm from "remark-gfm";
 import { getPostBySlug, getPostSlugs } from "@/lib/blog";
 import { mdxComponents } from "@/components/mdx-components";
 import { TableOfContents } from "@/components/table-of-contents";
+import { SiteFooter } from "@/components/site-footer";
+import { formatLongDate } from "@/lib/format";
 
-/** Dual light/dark syntax themes; styled via CSS variables in globals.css. */
+/** Dual light/dark syntax themes; globals.css picks the one matching the site theme. */
 const prettyCodeOptions: PrettyCodeOptions = {
   theme: { light: "github-light", dark: "github-dark" },
   keepBackground: false,
@@ -58,16 +59,6 @@ export async function generateMetadata({
   };
 }
 
-function formatDate(date: string): string {
-  const parsed = new Date(`${date}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return date;
-  return parsed.toLocaleDateString("pt-BR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
-
 export default async function BlogPostPage({
   params,
 }: {
@@ -78,65 +69,44 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-      <Link
-        href="/blog"
-        className="inline-flex items-center gap-1.5 text-sm text-foreground/60 transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        Todos os posts
-      </Link>
+    <main className="wrap">
+      <header className="page-head">
+        <Link className="back" href="/blog">
+          ← Todos os textos
+        </Link>
+        <h1 className="page-title" style={{ fontSize: "clamp(2.4rem, 6vw, 4.75rem)", marginTop: "2rem", maxWidth: "18ch" }}>
+          {post.title}
+        </h1>
+        <p className="page-sub">{post.description}</p>
+        <div className="post-meta">
+          <time dateTime={post.date}>{formatLongDate(post.date)}</time>
+          <span>{post.readingTime}</span>
+          {post.tags.length > 0 && <span>{post.tags.join(", ")}</span>}
+        </div>
+      </header>
 
-      <div className="mt-8 lg:grid lg:grid-cols-[1fr_16rem] lg:gap-12">
-        <article className="min-w-0 max-w-2xl">
-          <header>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              {post.title}
-            </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground/50">
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-              <span aria-hidden>·</span>
-              <span>{post.readingTime}</span>
-            </div>
-            {post.tags.length > 0 && (
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {post.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded border border-foreground/10 px-2 py-0.5 text-xs text-foreground/60"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </header>
-
-          <div className="mt-8">
-            <MDXRemote
-              source={post.content}
-              components={mdxComponents}
-              options={{
-                mdxOptions: {
-                  remarkPlugins: [remarkGfm],
-                  rehypePlugins: [
-                    rehypeSlug,
-                    [rehypePrettyCode, prettyCodeOptions],
-                    [rehypeAutolinkHeadings, rehypeAutolinkOptions],
-                  ],
-                },
-              }}
-            />
-          </div>
-        </article>
-
-        {/* TOC side rail — desktop only (spec §4 post page). */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-24">
-            <TableOfContents headings={post.toc} />
-          </div>
+      <div className="post-grid">
+        <aside>
+          <TableOfContents headings={post.toc} />
         </aside>
+        <article className="prose-wrap">
+          <MDXRemote
+            source={post.content}
+            components={mdxComponents}
+            options={{
+              mdxOptions: {
+                remarkPlugins: [remarkGfm],
+                rehypePlugins: [
+                  rehypeSlug,
+                  [rehypePrettyCode, prettyCodeOptions],
+                  [rehypeAutolinkHeadings, rehypeAutolinkOptions],
+                ],
+              },
+            }}
+          />
+        </article>
       </div>
-    </div>
+      <SiteFooter />
+    </main>
   );
 }

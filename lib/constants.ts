@@ -1,235 +1,198 @@
 /**
  * Structured site content. Lives here (typed arrays) rather than in a CMS or
- * JSON — it changes rarely and benefits from type safety (spec §7).
+ * JSON — it changes rarely and benefits from type safety.
  *
- * NOTE: several dates and highlight bullets below are placeholders inferred from
- * the spec. Review and adjust the copy before publishing.
+ * Sources: the current CV (Sep 2026) and the public LinkedIn profile.
+ * Escavador copy stays deliberately generic: don't describe its services or
+ * how it works.
  */
 
 export type Experience = {
-  role: string;
-  company: string;
   period: string;
-  highlights: string[];
-  stack?: string[];
-  /** Collapsed by default on the timeline (e.g. older / less central roles). */
-  collapsed?: boolean;
+  role: string;
+  org: string;
+  summary: string;
+};
+
+export type Tech = { key: string; label: string };
+
+export type StackWork = {
+  name: string;
+  kind: "trabalho" | "projeto" | "liga acadêmica" | "ensino";
+  /** Keys from STACK_TECHS. */
+  techs: string[];
 };
 
 export type CommunityEntry = {
   title: string;
-  context: string;
   date: string;
-  image: string;
-  /** Mosaic width: 6 = full-width highlight, 3 = half (spec §3 Community). */
-  span: 3 | 6;
-  /** CSS aspect-ratio for the card, e.g. "16/9" | "4/3". */
-  ratio: string;
-  link?: string;
-  highlight?: boolean;
-};
-
-export type StackGroup = {
-  domain: string;
-  items: string[];
+  note?: string;
 };
 
 export type Project = {
   name: string;
   description: string;
-  stack: string[];
-  github: string;
-  /** Grid width: 2 = full-width feature, 1 = half (spec §3 Projects). */
-  span: 1 | 2;
-};
-
-export type SocialLink = {
-  label: string;
+  stack: string;
   href: string;
-  /** Displayed on the contact cards (spec §3 Contact). */
-  handle: string;
 };
 
-// --- Identity (spec §3 Hero) -------------------------------------------------
+export type SocialLink = { label: string; href: string };
+
+// --- Identity -----------------------------------------------------------------
 
 export const IDENTITY = {
   name: "Jaedson Barbosa Macedo",
-  /** Split for the hero headline (2nd line is de-emphasized). */
   firstName: "Jaedson",
-  lastName: "Barbosa Macedo",
-  eyebrow: "Desenvolvedor Backend · Disponível para projetos",
-  tagline:
-    "Construo APIs e sistemas de dados onde o modelo de domínio encontra a performance, autorização, consultas e processamento em background.",
-  location: "Salvador · Bahia · BR",
-  portrait: "/images/hero/portrait.jpg",
-  photoCaption: {
-    name: "Jaedson M.",
-    role: "Backend · Data · Search",
-    quote: "'do something epic'",
-  },
+  lastName: "Macedo",
+  statement:
+    "Desenvolvedor backend. Construo APIs e sistemas de dados onde o modelo de domínio encontra autorização granular, consistência e processamento assíncrono.",
+  status: "Disponível para projetos",
+  city: "Salvador, Bahia",
+  education: "Ciência da Computação, UFBA",
+  email: "jaedsonnm@gmail.com",
 } as const;
 
-// --- Contact / socials -------------------------------------------------------
-
 export const SOCIALS: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/Jaedsonn", handle: "@Jaedsonn" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/jaedson-macedo",
-    handle: "jaedson-macedo",
-  },
-  {
-    label: "Email",
-    href: "mailto:jaedsonnm@gmail.com",
-    handle: "jaedsonnm@gmail.com",
-  },
+  { label: "GitHub", href: "https://github.com/Jaedsonn" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jaedsonn" },
+  { label: "Blog", href: "/blog" },
 ];
 
-// --- Experience (newest first, spec §3.2) -----------------------------------
+// --- Experience (newest first) --------------------------------------------------
+
+export const EXPERIENCE_LEDE =
+  "Do primeiro projeto na empresa júnior a sistemas de dados em produção.";
 
 export const EXPERIENCES: Experience[] = [
-  // {
-  //   role: "Desenvolvedor Backend — Time de Busca",
-  //   company: "Escavador",
-  //   period: "2025 — Atual",
-  //   highlights: [
-  //     "Desenvolvimento e evolução de sistemas de busca e recuperação de informação em larga escala.",
-  //     "Modelagem de consultas e indexação com foco em relevância e performance.",
-  //   ],
-  //   stack: ["Python", "FastAPI", "MySql"],
-  // },
   {
-    role: "Estagiário Full Stack",
-    company: "Avantsoft",
-    period: "2024 — 2025",
-    highlights: [
-      "Desenvolvimento de features backend e frontend em produtos para clientes.",
-      "Integração de APIs, processamento assíncrono e manutenção de sistemas em produção.",
-    ],
-    stack: ["Ruby on Rails", "SideKiq", "PostgreSQL"],
+    period: "2026, atual",
+    role: "Estagiário de Engenharia de Software",
+    org: "Escavador, remoto",
+    summary: "Desenvolvimento backend em uma plataforma de dados jurídicos.",
   },
   {
-    role: "Instrutor de Programação",
-    company: "Tomorrow / IC UFBA / GRUPRO",
-    period: "2024",
-    highlights: [
-      "Ministrei aulas de programação e resolução de problemas para estudantes.",
-      "Elaboração de material didático e acompanhamento de exercícios práticos.",
-    ],
-    stack: ["C++", "Python"],
+    period: "2025–2026",
+    role: "Desenvolvedor full stack",
+    org: "Avantsoft",
+    summary:
+      "Plataformas B2B e produtos para fintechs em Ruby on Rails, com Clean Architecture, integrações de pagamento e IA (REST e SOAP), filas com Sidekiq e Redis, controle de acesso por papéis e otimização de consultas geoespaciais com PostGIS.",
   },
   {
-    role: "Membro Fundador · Coordenador de Ciência de Dados",
-    company: "LIAO — Liga de IA & Otimização (UFBA)",
-    period: "2024",
-    highlights: [
-      "Cofundei a primeira liga de IA e otimização da UFBA.",
-      "Coordenação da frente de ciência de dados: projetos, estudos e o evento BAIA.",
-    ],
-    stack: ["Python", "scikit-learn", "pandas"],
+    period: "2024, atual",
+    role: "Professor de algoritmos avançados",
+    org: "GRUPRO, UFBA",
+    summary:
+      "Aulas de algoritmos gulosos, grafos, caminhos mínimos e programação dinâmica, com listas de problemas próprias adaptadas da programação competitiva.",
   },
   {
-    role: "Desenvolvedor Backend & Instrutor",
-    company: "Tomorrow / IC UFBA",
-    period: "2023 — 2024",
-    highlights: [
-      "Desenvolvimento backend em projetos do programa e mentoria a novos membros.",
-      "Instrução de fundamentos de desenvolvimento web e boas práticas.",
-    ],
-    stack: ["Node.js", "Express", "TypeScript"],
+    period: "2024, atual",
+    role: "Membro fundador, coordenador de ciência de dados",
+    org: "LIAO, Liga de IA e Otimização da UFBA",
+    summary:
+      "Cofundei a primeira liga de IA e otimização da UFBA. Organizo os núcleos de estudo de ciência de dados e o evento BAIA.",
   },
   {
-    role: "Trainee → Gerente de Projetos",
-    company: "InfoJr UFBA",
-    period: "2022 — 2023",
-    highlights: [
-      "Ingressei como trainee e evoluí para gerência de projetos na empresa júnior.",
-      "Gestão de escopo, prazos e entregas junto a clientes reais.",
-    ],
-    collapsed: true,
+    period: "2025",
+    role: "Desenvolvedor de software",
+    org: "Instituto de Computação, UFBA",
+    summary:
+      "Manutenção da plataforma de submissões do WEPGCOM: revisão da lógica de backend e frontend e correção de bugs críticos. APIs em NestJS com Domain-Driven Design e esteira de CI/CD no GCP.",
+  },
+  {
+    period: "2023–2024",
+    role: "Desenvolvedor backend e instrutor",
+    org: "Tomorrow, IC UFBA",
+    summary:
+      "Backend nos projetos do programa, mentoria de novos membros e aulas de fundamentos de desenvolvimento web.",
+  },
+  {
+    period: "2022–2023",
+    role: "Trainee, depois gerente de projetos",
+    org: "InfoJr UFBA",
+    summary:
+      "Entrei como trainee e passei a liderar times ágeis, cuidando de escopo, prazos e entregas com clientes reais.",
   },
 ];
 
-// --- Stack, grouped by domain (spec §3.3) — grouped list, NOT an icon grid ---
+// --- Stack map: each tech is wired to the places it was used --------------------
 
-export const STACK: StackGroup[] = [
-  { domain: "Backend", items: ["Rails", "NestJS", "Express", "Node.js", "Sidekiq", "Redis"] },
-  { domain: "Linguagens", items: ["TypeScript", "Ruby", "Python", "C++", "SQL"] },
-  { domain: "Dados", items: ["PostgreSQL", "scikit-learn", "pandas"] },
-  { domain: "Infra", items: ["Docker", "AWS", "GCP", "GitHub Actions"] },
+export const STACK_LEDE = "Ferramentas ligadas ao lugar onde foram usadas.";
+
+export const STACK_TECHS: Tech[] = [
+  { key: "ruby", label: "Ruby" },
+  { key: "rails", label: "Rails" },
+  { key: "sidekiq", label: "Sidekiq" },
+  { key: "redis", label: "Redis" },
+  { key: "pg", label: "PostgreSQL" },
+  { key: "postgis", label: "PostGIS" },
+  { key: "ts", label: "TypeScript" },
+  { key: "nest", label: "NestJS" },
+  { key: "node", label: "Node.js" },
+  { key: "react", label: "React" },
+  { key: "docker", label: "Docker" },
+  { key: "py", label: "Python" },
+  { key: "pandas", label: "pandas" },
+  { key: "cpp", label: "C++" },
 ];
 
-// --- Community (spec §3.4) — photo-first; LugoBots is the highlight ----------
+export const STACK_WORKS: StackWork[] = [
+  { name: "Avantsoft", kind: "trabalho", techs: ["ruby", "rails", "sidekiq", "redis", "pg", "postgis"] },
+  { name: "IC UFBA", kind: "trabalho", techs: ["nest", "ts", "pg", "react", "docker"] },
+  { name: "Payment Records API", kind: "projeto", techs: ["nest", "ts", "pg"] },
+  { name: "Tomorrow, IC UFBA", kind: "trabalho", techs: ["node", "ts"] },
+  { name: "Lapadarie", kind: "projeto", techs: ["node", "ts"] },
+  { name: "LIAO", kind: "liga acadêmica", techs: ["py", "pandas"] },
+  { name: "GRUPRO", kind: "ensino", techs: ["cpp", "py"] },
+  { name: "Problem Solving", kind: "projeto", techs: ["cpp", "py"] },
+];
+
+export const STACK_NOTE =
+  "Passe o mouse ou toque numa tecnologia para ver onde ela entrou. Funciona ao contrário também.";
+
+export const STACK_ALSO = "FastAPI, MySQL, Next.js, AWS, GCP, GitHub Actions, Pytest, RSpec";
+
+// --- Community --------------------------------------------------------------------
+
+export const COMMUNITY_FEATURE = {
+  figure: "2º",
+  title: "LugoBots, campeonato nacional de futebol de robôs, 2025",
+  text: "Sete universidades na disputa. Projetei os algoritmos e as estratégias de IA que controlavam os robôs do time.",
+};
 
 export const COMMUNITY: CommunityEntry[] = [
-  {
-    title: "LugoBots — 2º Lugar, Campeonato Nacional",
-    context:
-      "Competição nacional de futebol de robôs entre 7 universidades. Projetei algoritmos e estratégias de IA para controlar os bots.",
-    date: "2025",
-    image: "/images/community/lugobots.jpeg",
-    span: 6,
-    ratio: "16/9",
-    highlight: true,
-  },
-  {
-    title: "Hackathon+ TJBA",
-    context: "",
-    date: "Out 2025",
-    image: "/images/community/hackathon-tjba.jpeg",
-    span: 3,
-    ratio: "4/3",
-  },
+  { title: "Hackathon+ TJBA", date: "out 2025" },
   {
     title: "SEMCOMP",
-    context: "",
     date: "2025",
-    image: "/images/community/semcomp.jpeg",
-    span: 3,
-    ratio: "4/3",
+    note: "Equipe de conteúdo da Semana de Computação: escolha de temas e palestrantes.",
   },
-  {
-    title: "BAIA",
-    context: "",
-    date: "2024",
-    image: "/images/community/baia.jpeg",
-    span: 3,
-    ratio: "4/3",
-  },
-  {
-    title: "Tomorrow UFBA",
-    context: "",
-    date: "2024",
-    image: "/images/community/grupro.jpeg",
-    span: 3,
-    ratio: "4/3",
-  },
+  { title: "BAIA", date: "2024", note: "Evento de IA organizado pela LIAO." },
+  { title: "Tomorrow UFBA", date: "2024" },
 ];
 
-// --- Projects (spec §3.6) ----------------------------------------------------
+// --- Projects -----------------------------------------------------------------------
 
 export const PROJECTS: Project[] = [
   {
     name: "Payment Records API",
     description:
-      "API para registro e consulta de pagamentos, com foco em modelagem de domínio e autorização",
-    stack: ["NestJS", "TypeScript", "PostgreSQL"],
-    github: "https://github.com/Jaedsonn/payment_records",
-    span: 2,
+      "Registro e consulta de pagamentos, com foco em modelagem de domínio e autorização.",
+    stack: "NestJS, PostgreSQL",
+    href: "https://github.com/Jaedsonn/payment_records",
   },
   {
     name: "Lapadarie",
-    description: "Projeto web com backend em Node.js e integração de dados",
-    stack: ["Node.js", "TypeScript"],
-    github: "https://github.com/Jaedsonn/lapadarie-back",
-    span: 1,
+    description: "Aplicação web com backend em Node.js e integração de dados.",
+    stack: "Node.js, TypeScript",
+    href: "https://github.com/Jaedsonn/lapadarie-back",
   },
   {
     name: "Problem Solving",
-    description:
-      "Soluções de programação competitiva — algoritmos e estruturas de dados",
-    stack: ["C++", "Python"],
-    github: "https://github.com/Jaedsonn/ProblemSolving",
-    span: 1,
+    description: "Soluções de programação competitiva: algoritmos e estruturas de dados.",
+    stack: "C++, Python",
+    href: "https://github.com/Jaedsonn/ProblemSolving",
   },
 ];
+
+export const CONTACT_LEDE =
+  "Tem um sistema que precisa ficar rápido, correto ou as duas coisas? Vamos conversar.";
