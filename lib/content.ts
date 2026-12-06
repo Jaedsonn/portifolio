@@ -29,7 +29,7 @@ export const IDENTITY = {
   /** Hero statement. `*word*` renders in the italic serif. */
   statement: "Construo backends em que os dados chegam *certos*: APIs, filas e importações que aguentam escala.",
   bio:
-    "Desenvolvedor backend com foco em Engenharia de Software. Hoje cuido da importação, normalização e consistência de dados processuais no Escavador. Antes, sistemas B2B de grande porte na Avantsoft, incluindo uma fintech com cerca de 350 tabelas e mais de 1.800 operações de negócio.",
+    "Sou desenvolvedor backend. Hoje cuido da importação, normalização e consistência de dados processuais no Escavador. Antes, trabalhei em sistemas B2B de grande porte na Avantsoft, incluindo uma fintech com cerca de 350 tabelas e mais de 1.800 operações de negócio.",
   /** Background removed (transparent PNG): sits straight on the page. */
   portrait: retratoRecorte,
 } as const;
@@ -69,7 +69,7 @@ export const TIMELINE: TimelineEntry[] = [
     period: "jul 2026 — atual",
     kind: "Trabalho",
     summary:
-      "Funcionalidades backend num sistema que importa, normaliza e consolida dados processuais de várias fontes: reconciliação, matching de entidades, utilizando padrões outbox com arquitetura orientada a eventos e filas redis para processamento de grande volume de dados",
+      "Funcionalidades backend num sistema que importa, normaliza e consolida dados processuais de várias fontes. Trabalho com reconciliação, matching de entidades, outbox, eventos e filas Redis para dar conta de um grande volume de dados.",
     stack: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "MySQL", "Redis", "Pytest"],
     photo: { src: escavadorTime, alt: "Time do Escavador reunido no escritório" },
   },
@@ -305,7 +305,7 @@ export const STACKS: Stack[] = [
     time: "desde 2025",
     summary: "Minha linguagem principal hoje: backend de dados no trabalho, serviços nos projetos e ciência de dados no ensino.",
     uses: [
-      { kind: "Trabalho", where: "Escavador", period: "2026 — atual", how: "Funcionalidades de importação e normalização de dados, rotinas em lote com paginação utilizando padrões outbox com arquitetura orientada a eventos e filas redis para processamento de grande volume de dados, e testes de regressão em Pytest." },
+      { kind: "Trabalho", where: "Escavador", period: "2026 — atual", how: "Funcionalidades de importação e normalização de dados, rotinas em lote com paginação e testes de regressão em Pytest." },
       { kind: "Projeto", where: "Veriditi", period: "2026", how: "Gateway e serviços num workspace uv, com a infraestrutura comum (settings, conexão, health) numa lib compartilhada.", href: `${GH}/Veridit` },
       { kind: "Projeto", where: "Rede de coavaliação", period: "2026", how: "Algoritmos de grafos escritos do zero e um notebook por análise, sobre 320 mil arestas.", href: `${GH}/tp-grafos-amazon` },
       { kind: "Ensino", where: "LIAO, UFBA", period: "2025 — atual", how: "Formação de novos membros e um classificador em scikit-learn avaliado com Precision, Recall, F1 e ROC-AUC." },
@@ -320,7 +320,7 @@ export const STACKS: Stack[] = [
     time: "desde 2026",
     summary: "Para APIs Python tipadas e assíncronas, com validação nas bordas.",
     uses: [
-      { kind: "Trabalho", where: "Escavador", period: "2026 — atual", how: "APIs do sistema de dados processuais, com SQLAlchemy por trás e Pytest na frente." },
+      { kind: "Trabalho", where: "Escavador", period: "2026 — atual", how: "APIs do sistema que importa, normaliza e consolida dados processuais, com validação nas bordas, SQLAlchemy por trás e Pytest na frente." },
       { kind: "Projeto", where: "Veriditi", period: "2026", how: "Gateway com verificação RS256 e rate limit por token bucket; serviços em arquitetura hexagonal.", href: `${GH}/Veridit` },
     ],
   },
@@ -409,6 +409,7 @@ export const STACKS: Stack[] = [
     time: "desde 2025",
     summary: "Para tirar trabalho lento do caminho da requisição, e para cache.",
     uses: [
+      { kind: "Trabalho", where: "Escavador", period: "2026 — atual", how: "Filas Redis para processar grande volume de dados fora da requisição, junto com o padrão outbox e eventos." },
       { kind: "Trabalho", where: "Avantsoft · auditoria", period: "2025 — 2026", how: "Jobs Sidekiq em três filas de prioridade, com retry customizado e monitoramento no Sentry." },
       { kind: "Projeto", where: "Payment Records", period: "2025", how: "Cache e sessões, para não ir ao banco a cada requisição autenticada.", href: `${GH}/payment_records` },
     ],
