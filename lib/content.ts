@@ -23,7 +23,7 @@ export const IDENTITY = {
   short: "Jaedson Macedo",
   role: "Desenvolvedor Backend",
   city: "Salvador, BA",
-  now: "Engenharia de Software no Escavador",
+  now: "Engenharia de Software na Escavador",
   education: "Ciência da Computação, UFBA",
   email: "jaedsonnm@gmail.com",
   /** Hero statement. `*word*` renders in the italic serif. */
@@ -69,7 +69,7 @@ export const TIMELINE: TimelineEntry[] = [
     period: "jul 2026 — atual",
     kind: "Trabalho",
     summary:
-      "Funcionalidades backend num sistema que importa, normaliza e consolida dados processuais de várias fontes: reconciliação, matching de entidades, sincronização incremental e rotinas em lote com retomada.",
+      "Funcionalidades backend num sistema que importa, normaliza e consolida dados processuais de várias fontes: reconciliação, matching de entidades, utilizando padrões outbox com arquitetura orientada a eventos e filas redis para processamento de grande volume de dados",
     stack: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "MySQL", "Redis", "Pytest"],
     photo: { src: escavadorTime, alt: "Time do Escavador reunido no escritório" },
   },
@@ -160,7 +160,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     summary: "Plataforma de captura e preservação de provas digitais.",
     description:
-      "Projeto em equipe. A web em Next.js fala com um único gateway, que valida o JWT e repassa as chamadas aos serviços de autenticação, pagamento, notificação e monitoramento, cada um dono das próprias tabelas.",
+      "Um print ou uma gravação de tela é fácil de contestar: quem garante que o arquivo não foi alterado? O Veriditi resolve isso para pessoas e advogados. Ele captura a página ou a navegação, calcula o SHA-256 na hora, guarda o arquivo de forma imutável e deixa o usuário refazer a conferência quando quiser, com cada ação numa trilha de auditoria que ninguém reescreve. Os créditos vêm de PIX e cada captura debita os seus. Em equipe, dividimos o sistema em serviços (autenticação, pagamento, captura, armazenamento, notificação e monitoramento) atrás de um gateway único, que valida o JWT RS256 e aplica rate limit uma vez só, cada serviço dono das próprias tabelas.",
     highlights: [
       "Gateway em FastAPI com verificação RS256 e rate limit por token bucket",
       "Serviços em arquitetura hexagonal: domínio, casos de uso, portas e adaptadores",
@@ -305,7 +305,7 @@ export const STACKS: Stack[] = [
     time: "desde 2025",
     summary: "Minha linguagem principal hoje: backend de dados no trabalho, serviços nos projetos e ciência de dados no ensino.",
     uses: [
-      { kind: "Trabalho", where: "Escavador", period: "2026 — atual", how: "Funcionalidades de importação e normalização de dados, rotinas em lote com paginação e retomada, e testes de regressão em Pytest." },
+      { kind: "Trabalho", where: "Escavador", period: "2026 — atual", how: "Funcionalidades de importação e normalização de dados, rotinas em lote com paginação utilizando padrões outbox com arquitetura orientada a eventos e filas redis para processamento de grande volume de dados, e testes de regressão em Pytest." },
       { kind: "Projeto", where: "Veriditi", period: "2026", how: "Gateway e serviços num workspace uv, com a infraestrutura comum (settings, conexão, health) numa lib compartilhada.", href: `${GH}/Veridit` },
       { kind: "Projeto", where: "Rede de coavaliação", period: "2026", how: "Algoritmos de grafos escritos do zero e um notebook por análise, sobre 320 mil arestas.", href: `${GH}/tp-grafos-amazon` },
       { kind: "Ensino", where: "LIAO, UFBA", period: "2025 — atual", how: "Formação de novos membros e um classificador em scikit-learn avaliado com Precision, Recall, F1 e ROC-AUC." },
